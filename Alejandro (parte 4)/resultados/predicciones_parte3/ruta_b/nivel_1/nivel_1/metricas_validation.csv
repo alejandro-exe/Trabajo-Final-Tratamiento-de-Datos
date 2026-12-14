@@ -1,0 +1,2 @@
+run_id,split,n_examples,loss,accuracy,macro_f1
+nivel_1,validation,4797,0.8677560508884885,0.6637481759432979,0.6057411034844012

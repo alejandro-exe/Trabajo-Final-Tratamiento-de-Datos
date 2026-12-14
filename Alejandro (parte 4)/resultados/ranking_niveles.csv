@@ -1,0 +1,11 @@
+nivel,algoritmo,puesto,representacion,macro_f1_test,distinguible_del_siguiente_holm
+2,LinearSVC,1,TF-IDF,0.4062461068152672,True
+2,LinearSVC,2,MiniLM congelado,0.3214344062635125,True
+2,LinearSVC,3,Word2Vec,0.27761808034718644,
+2,MLP,1,Word2Vec,0.3055805225095107,False
+2,MLP,2,MiniLM congelado,0.29573413161042733,
+1,LinearSVC,1,TF-IDF,0.6328171012583411,True
+1,LinearSVC,2,MiniLM congelado,0.5840211651337905,False
+1,LinearSVC,3,Word2Vec,0.5819013159820073,
+1,MLP,1,Word2Vec,0.5915171526240063,False
+1,MLP,2,MiniLM congelado,0.5882383450797928,

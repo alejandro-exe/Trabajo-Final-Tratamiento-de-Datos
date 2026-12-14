@@ -1,0 +1,2 @@
+run_id,split,n_examples,loss,accuracy,macro_f1
+cfg-7d439288b9539b7e-s42-best-e27,validation,4797,1.7886081862404914,0.4629977069001459,0.29562051081308005

@@ -1,0 +1,21 @@
+{
+  "route": "B",
+  "label_level": 1,
+  "model_id": "nivel_1",
+  "run_id": "rb-l1-h256-sigmoid-d0p1-cwnone-optadamw-lr0p001-wd0p01-bs512-e30-s73-20261115T223524Z",
+  "checkpoint_source": "resultados/ruta_b/checkpoints/final/nivel_1/best_model.pt",
+  "checkpoint_sha256": "1720aa36fb41593d99cb82ed64f06764595c7b78dea77a7ef83576ceff7d848f",
+  "split": "validation",
+  "device": "cpu",
+  "epoch": 26,
+  "checkpoint_validation_macro_f1": 0.6057411034844012,
+  "loss": 0.8677560508884885,
+  "accuracy": 0.6637481759432979,
+  "macro_f1": 0.6057411034844012,
+  "num_examples": 4797,
+  "num_classes": 6,
+  "input_dim": 384,
+  "classes_match": true,
+  "input_dim_matches": true,
+  "restored_without_training": true
+}

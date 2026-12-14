@@ -1,0 +1,7 @@
+ruta,nivel,run_id,epocas,mejor_epoca,val_macro_f1_max,train_macro_f1_en_mejor,historial_reentrenado
+A,2,ra-l2-h128-leaky_relu-d0p3-cwnone-optadam-lr0p001-wd0-bs256-e27-s42-20261115T105437Z,27,27,0.29562051081308005,0.3175353105699197,True
+A,1,ra-l1-h128-leaky_relu-d0p3-cwnone-optadam-lr0p001-wd0-bs256-e30-s42-20261115T120722Z,30,29,0.6060782571599496,0.6168495227148306,False
+B,2,rb-l2-h256-sigmoid-d0p1-cwnone-optadamw-lr0p001-wd0p01-bs512-e30-s73-20261115T190504Z,30,30,0.28809336582420403,0.3006445645142999,True
+B,1,rb-l1-h256-sigmoid-d0p1-cwnone-optadamw-lr0p001-wd0p01-bs512-e30-s73-20261115T223524Z,30,26,0.6057411034844012,0.5909754693794763,False
+C,2,rc-grid-v1-l2-r07-lr5em05-ebs8-e10-wd0p1-ml512-s42,10,8,0.42354614105179766,0.7842107738883072,False
+C,1,rc-l1-sentence-transformers_all-MiniLM-L6-v2-e10-bs8-acc1-lr5em05-wd0p1-ml512-clip1-bf16-s42,10,3,0.6649754174688821,0.8057147528686647,False

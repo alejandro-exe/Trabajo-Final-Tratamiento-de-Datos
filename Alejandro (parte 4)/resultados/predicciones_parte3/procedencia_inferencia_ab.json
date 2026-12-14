@@ -1,0 +1,15 @@
+{
+  "generado": "2026-12-09T18:11:11+01:00",
+  "metodo": "Inferencia sin reentrenar con jesus (PARTE 3)/ruta_a/inferir_ruta_a.py y ruta_b/inferir_ruta_b.py sobre los checkpoints de master (24/11), ejecutados en una copia temporal del repositorio con --output-dir externo y --device cpu",
+  "entorno": {
+    "python": "3.12.9",
+    "torch": "2.2.2",
+    "plataforma": "macOS-15.1.1-x86_64-i386-64bit"
+  },
+  "comprobaciones": [
+    "metricas de validation y test identicas a las declaradas por la Parte 3",
+    "predicciones identicas a las exportadas por la Parte 3 el 15/11 (6 ficheros comparados; la Ruta A del 15/11 no tenia validation)",
+    "validation y test de cada ruta y nivel comparten run_id y SHA-256 del checkpoint (ver verificacion_*.json)"
+  ],
+  "nota_ruta_b_nivel1": "La carpeta de salida se llama nivel_1 porque el checkpoint esta en checkpoints/final/nivel_1/; el run_id real (rb-l1-...-20261115T223524Z) figura en verificacion_*.json"
+}

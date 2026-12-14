@@ -1,0 +1,18 @@
+{
+  "representation": "frozen_minilm",
+  "input_dim": 384,
+  "dtype": "float32",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "pooling": "media de last_hidden_state con attention_mask, incluidos tokens especiales",
+  "max_length": 512,
+  "length_policy": "truncar al final",
+  "frozen": true,
+  "classes": [
+    "21",
+    "23",
+    "25",
+    "27",
+    "29",
+    "31"
+  ]
+}

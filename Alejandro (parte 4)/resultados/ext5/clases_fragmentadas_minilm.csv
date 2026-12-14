@@ -1,0 +1,40 @@
+clase,nombre,padre,n,grupos_con_proyectos,grupos_80pct,entropia_norm,grupo_principal,frac_grupo_principal,pocos_casos
+47,computer and information sciences,natural sciences,437,37,13,0.8117451227155352,G33,0.14187643020594964,False
+49,biological sciences,natural sciences,519,35,13,0.7947264822296931,G29,0.1464354527938343,False
+99,social geography,social sciences,172,27,12,0.7696011001030308,G18,0.1569767441860465,False
+53,chemical sciences,natural sciences,238,32,12,0.7615593830571217,G17,0.24789915966386555,False
+43,physical sciences,natural sciences,392,34,11,0.7683406535562473,G22,0.1760204081632653,False
+73,"electrical engineering, electronic engineering, information engineering",engineering and technology,286,27,11,0.7611533701601277,G33,0.1888111888111888,False
+33,health sciences,medical and health sciences,92,20,11,0.7440174786635472,G24,0.16304347826086957,False
+91,economics and business,social sciences,284,28,11,0.7366889305740068,G30,0.2147887323943662,False
+63,materials engineering,engineering and technology,143,25,10,0.7277383468985454,G3,0.22377622377622378,False
+101,sociology,social sciences,211,26,10,0.6804951033050244,G13,0.33649289099526064,False
+51,mathematics,natural sciences,139,26,10,0.6700374111967909,G16,0.34532374100719426,False
+35,basic medicine,medical and health sciences,287,24,9,0.7250291928254698,G38,0.1916376306620209,False
+39,clinical medicine,medical and health sciences,283,27,9,0.6873692576281514,G5,0.22614840989399293,False
+45,earth and related environmental sciences,natural sciences,153,24,9,0.6806898881896271,G32,0.2875816993464052,False
+77,civil engineering,engineering and technology,47,13,9,0.6669578279825039,G19,0.1702127659574468,False
+57,medical engineering,engineering and technology,20,13,9,0.6663500617452541,G25,0.2,False
+75,mechanical engineering,engineering and technology,85,19,8,0.6372335650301733,G19,0.3058823529411765,False
+67,environmental engineering,engineering and technology,303,24,7,0.6406433120147429,G31,0.29372937293729373,False
+97,political sciences,social sciences,127,20,6,0.6076690316451937,G13,0.2677165354330709,False
+65,chemical engineering,engineering and technology,20,10,6,0.562104920577682,G3,0.3,False
+93,psychology,social sciences,43,12,6,0.5567879351908563,G36,0.32558139534883723,False
+37,medical biotechnology,medical and health sciences,106,15,6,0.5511410200953751,G23,0.3490566037735849,False
+59,other engineering and technologies,engineering and technology,33,11,6,0.5498081086161959,G3,0.2727272727272727,False
+81,"agriculture, forestry, and fisheries",agricultural sciences,68,12,6,0.5412487835781677,G15,0.4117647058823529,False
+61,industrial biotechnology,engineering and technology,14,8,6,0.5209507757730304,G3,0.2857142857142857,True
+69,nanotechnology,engineering and technology,38,11,6,0.5161670340220993,G7,0.4473684210526316,False
+105,educational sciences,social sciences,21,9,5,0.5210424191279738,G26,0.3333333333333333,False
+109,arts,humanities,29,8,5,0.49895280009259824,G13,0.3103448275862069,False
+107,languages and literature,humanities,47,9,5,0.47983783773322025,G2,0.3829787234042553,False
+83,animal and dairy science,agricultural sciences,20,7,4,0.44608099279862895,G15,0.45,False
+71,environmental biotechnology,engineering and technology,5,5,4,0.43930963032501014,G8,0.2,True
+103,media and communications,social sciences,6,5,4,0.4260090479684468,G10,0.3333333333333333,True
+89,law,social sciences,22,7,3,0.4067709715471285,G13,0.5,False
+111,"philosophy, ethics and religion",humanities,35,8,3,0.37454232753134387,G2,0.6,False
+87,veterinary sciences,agricultural sciences,4,3,3,0.283800539275305,G23,0.5,True
+115,other humanities,humanities,10,3,2,0.2574948870658791,G2,0.5,True
+113,history and archaeology,humanities,51,6,2,0.2521080375711488,G2,0.7058823529411765,False
+41,other medical sciences,medical and health sciences,2,2,2,0.18920035951687003,G18,0.5,True
+79,agricultural biotechnology,agricultural sciences,5,2,1,0.13658905509801803,G15,0.8,True

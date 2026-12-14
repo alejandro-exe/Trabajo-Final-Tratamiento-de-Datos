@@ -1,0 +1,6 @@
+Representación,LinearSVC,MLP,Fine-tuning
+TF-IDF,0.406 (0.633),—,—
+Word2Vec,0.278 (0.582),0.306 (0.592),—
+MiniLM congelado,0.321 (0.584),0.296 (0.588),—
+MiniLM ajustado,—,—,0.391 (0.666)
+BERT-Tiny congelado (ext. 4),0.235 (0.552),—,—

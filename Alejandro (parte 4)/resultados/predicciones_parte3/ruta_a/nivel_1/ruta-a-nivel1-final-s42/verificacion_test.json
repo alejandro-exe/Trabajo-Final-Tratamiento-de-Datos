@@ -1,0 +1,21 @@
+{
+  "route": "A",
+  "label_level": 1,
+  "model_id": "ruta-a-nivel1-final-s42",
+  "run_id": "ra-l1-h128-leaky_relu-d0p3-cwnone-optadam-lr0p001-wd0-bs256-e30-s42-20261115T120722Z",
+  "checkpoint_source": "resultados/ruta_a/nivel_1/ruta-a-nivel1-final-s42/best_model.pt",
+  "checkpoint_sha256": "8d5b6e6c66db4b2e0a1d921523980cd86bb9a5394b9f4f1f100de372200dd5d6",
+  "split": "test",
+  "device": "cpu",
+  "epoch": 29,
+  "checkpoint_validation_macro_f1": 0.6060782571599496,
+  "loss": 0.8408510086684488,
+  "accuracy": 0.6659024593580659,
+  "macro_f1": 0.5915171526240063,
+  "num_examples": 4798,
+  "num_classes": 6,
+  "input_dim": 100,
+  "classes_match": true,
+  "input_dim_matches": true,
+  "restored_without_training": true
+}

@@ -1,0 +1,2 @@
+run_id,split,n_examples,loss,accuracy,macro_f1
+ruta-a-nivel1-final-s42,validation,4797,0.8592729370296313,0.662705857827809,0.6060782571599496

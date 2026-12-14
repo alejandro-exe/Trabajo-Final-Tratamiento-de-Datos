@@ -1,0 +1,36 @@
+{
+  "route": "B",
+  "label_level": 2,
+  "run_id": "rb-l2-h256-sigmoid-d0p1-cwnone-optadamw-lr0p001-wd0p01-bs512-e30-s73-20261115T190504Z",
+  "model": {
+    "input_dim": 384,
+    "num_classes": 39,
+    "hidden_dims": [
+      256
+    ],
+    "activation": "sigmoid",
+    "dropout": 0.1
+  },
+  "representation": "frozen_minilm",
+  "minilm": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "pooling": "media de last_hidden_state con attention_mask, incluidos tokens especiales",
+    "max_length": 512,
+    "length_policy": "truncar al final",
+    "frozen": true
+  },
+  "loss": {
+    "class_weighting": "none"
+  },
+  "optimizer": {
+    "name": "adamw",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01
+  },
+  "training": {
+    "batch_size": 512,
+    "epochs": 30,
+    "seed": 73,
+    "selection": "best_validation_macro_f1"
+  }
+}

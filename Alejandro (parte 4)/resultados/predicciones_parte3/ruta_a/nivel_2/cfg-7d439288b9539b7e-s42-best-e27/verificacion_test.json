@@ -1,0 +1,21 @@
+{
+  "route": "A",
+  "label_level": 2,
+  "model_id": "cfg-7d439288b9539b7e-s42-best-e27",
+  "run_id": "ra-l2-h128-leaky_relu-d0p3-cwnone-optadam-lr0p001-wd0-bs256-e27-s42-20261115T105437Z",
+  "checkpoint_source": "resultados/ruta_a/finalistas_grid_v1/cfg-7d439288b9539b7e-s42-best-e27/best_model.pt",
+  "checkpoint_sha256": "6ef7a35ea2e030d2929309ab9f54bd45b8f1115eefb7cb2bd06b84f00ec9abf2",
+  "split": "test",
+  "device": "cpu",
+  "epoch": 27,
+  "checkpoint_validation_macro_f1": 0.29562051081308005,
+  "loss": 1.7366984445584621,
+  "accuracy": 0.4816590245935807,
+  "macro_f1": 0.3055805225095107,
+  "num_examples": 4798,
+  "num_classes": 39,
+  "input_dim": 100,
+  "classes_match": true,
+  "input_dim_matches": true,
+  "restored_without_training": true
+}

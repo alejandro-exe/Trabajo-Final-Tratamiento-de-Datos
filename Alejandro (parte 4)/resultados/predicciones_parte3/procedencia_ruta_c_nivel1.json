@@ -1,0 +1,19 @@
+{
+  "generado": "2026-12-09T19:48:52+01:00",
+  "checkpoint": "jesus (PARTE 3)/resultados/ruta_c/modelo_final_nivel1/",
+  "checkpoint_sha256_model_safetensors": "dbac5f07383323f94b29d65a8c724e6bb839751b6259cb1de7266e54434f9392",
+  "run_id": "rc-l1-sentence-transformers_all-MiniLM-L6-v2-e10-bs8-acc1-lr5em05-wd0p1-ml512-clip1-bf16-s42",
+  "epoca": 3,
+  "metodo": "jesus (PARTE 3)/ruta_c/inferir_ruta_c.py --device cpu sobre una copia temporal del repositorio, sin reentrenar; la columna run_id del script ('nivel_1', nombre de la carpeta) se sustituye por el run_id de checkpoint_metadata.json",
+  "macro_f1": {
+    "validation": 0.6649754174688821,
+    "test": 0.665664953466877
+  },
+  "validation_macro_f1_checkpoint": 0.6649754174688821,
+  "comprobaciones": [
+    "cobertura exacta de validation (4797) y test (4798)",
+    "y_true igual a la Parte 1",
+    "macro-F1 de validation identico al del checkpoint",
+    "mejor epoca del historial = epoca del checkpoint (3)"
+  ]
+}

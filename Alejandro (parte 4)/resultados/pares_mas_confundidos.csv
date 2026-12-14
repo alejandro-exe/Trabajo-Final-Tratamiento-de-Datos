@@ -1,0 +1,16 @@
+y_true,y_pred,n,pct_otra_asignada,real,predicha,hermanas
+39,35,38,0.5,clinical medicine,basic medicine,True
+35,49,38,0.7368421052631579,basic medicine,biological sciences,False
+73,43,35,0.37142857142857144,"electrical engineering, electronic engineering, information engineering",physical sciences,False
+49,43,32,0.375,biological sciences,physical sciences,True
+53,43,31,0.5483870967741935,chemical sciences,physical sciences,True
+47,73,29,0.4482758620689655,computer and information sciences,"electrical engineering, electronic engineering, information engineering",False
+49,35,28,0.4642857142857143,biological sciences,basic medicine,False
+47,43,26,0.4230769230769231,computer and information sciences,physical sciences,True
+67,53,25,0.48,environmental engineering,chemical sciences,False
+39,49,24,0.5416666666666666,clinical medicine,biological sciences,False
+47,49,22,0.2727272727272727,computer and information sciences,biological sciences,True
+73,47,22,0.5,"electrical engineering, electronic engineering, information engineering",computer and information sciences,False
+49,53,21,0.47619047619047616,biological sciences,chemical sciences,True
+49,39,21,0.5714285714285714,biological sciences,clinical medicine,False
+101,97,19,0.631578947368421,sociology,political sciences,True

@@ -1,0 +1,4 @@
+representacion,C,val_accuracy,val_macro_f1,elegido
+MiniLM congelado,0.1,0.6387325411715655,0.595053115076864,False
+MiniLM congelado,1.0,0.6389410047946633,0.5954539377049004,True
+MiniLM congelado,10.0,0.6393579320408589,0.5951079228126751,False

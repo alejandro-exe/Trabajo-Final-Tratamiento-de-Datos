@@ -1,0 +1,4 @@
+representacion,C,val_accuracy,val_macro_f1,elegido
+BERT-Tiny congelado,0.1,0.5982905982905983,0.5548285663976306,True
+BERT-Tiny congelado,1.0,0.5934959349593496,0.546745553527699,False
+BERT-Tiny congelado,10.0,0.5909943714821764,0.5442231791222518,False

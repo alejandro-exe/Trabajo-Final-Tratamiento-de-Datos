@@ -1,0 +1,21 @@
+{
+  "route": "B",
+  "label_level": 2,
+  "model_id": "cfg-33a1453669bf906e-s73",
+  "run_id": "rb-l2-h256-sigmoid-d0p1-cwnone-optadamw-lr0p001-wd0p01-bs512-e30-s73-20261115T190504Z",
+  "checkpoint_source": "resultados/ruta_b/checkpoints/ruta-b-grid-v1/cfg-33a1453669bf906e-s73/best_model.pt",
+  "checkpoint_sha256": "0b1a1e5bb70c4ce7f00ada80fe9d5c2d34bc1b0f98aa5989ea8e3cecfe1971b7",
+  "split": "validation",
+  "device": "cpu",
+  "epoch": 30,
+  "checkpoint_validation_macro_f1": 0.28809336582420403,
+  "loss": 1.7423249159054084,
+  "accuracy": 0.47654784240150094,
+  "macro_f1": 0.28809336582420403,
+  "num_examples": 4797,
+  "num_classes": 39,
+  "input_dim": 384,
+  "classes_match": true,
+  "input_dim_matches": true,
+  "restored_without_training": true
+}
