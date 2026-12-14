@@ -1,0 +1,27 @@
+{
+  "representacion": "tfidf",
+  "vocabulario": 119739,
+  "min_df": 5,
+  "max_df": 0.8,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "preprocesamiento": "regex letras >=3, minúsculas, stopwords inglesas de sklearn, Snowball inglés",
+  "segundos_extraccion": 105.2,
+  "modelo": "LinearSVC",
+  "C_elegido": 1.0,
+  "criterio": "macro-F1 en validation",
+  "semilla_particiones": 42,
+  "segundos_clasificacion": 71.6,
+  "versiones": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "nltk": "3.10.4",
+    "gensim": "4.4.0",
+    "torch": "2.15.0",
+    "transformers": "5.23.0"
+  }
+}
