@@ -1,0 +1,40 @@
+# Dependencias del proyecto H2020 / CORDIS (todas las partes).
+# Rangos portables (Linux, macOS, Windows, Colab). Instalación:  pip install -r requirements.txt
+#
+# Probado:
+#   - Parte 4 (parte4_evaluacion.ipynb y ext5_discrepancias.ipynb) con resultados idénticos en
+#     numpy 2.5 / pandas 3.1 / scikit-learn 1.9 y en numpy 1.26 / pandas 2.2 / scikit-learn 1.5.
+#   - Inferencia de las rutas A y B (Parte 3) en CPU con torch 2.2.2 + transformers 4.45 + numpy 1.26.
+# Versiones exactas con las que cada parte generó sus resultados:
+#   - Parte 2: dani (PARTE 2)/resultados/*/configuracion_*.json
+#   - Parte 3: jesus (PARTE 3)/requirements-lock.txt (Windows + CUDA 12.8; no es portable)
+# Para GPU, instalar antes torch desde https://pytorch.org con la variante de CUDA adecuada.
+
+# Núcleo (todas las partes)
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.5
+matplotlib>=3.8
+joblib>=1.3
+
+# Parte 1 (EDA)
+wordcloud>=1.9
+
+# Parte 2 (preprocesado y representaciones)
+nltk>=3.8
+gensim>=4.3
+
+# Partes 2 y 3 (MiniLM congelado, MLP y fine-tuning). En la Parte 4 solo se usan si
+# hay que volver a inferir la Ruta C.
+torch>=2.2
+transformers>=4.40
+tokenizers>=0.19
+safetensors>=0.4
+accelerate>=0.30
+tqdm>=4.66
+tensorboard>=2.15
+
+# Ejecución de cuadernos
+jupyter>=1.0
+ipykernel>=6.0
