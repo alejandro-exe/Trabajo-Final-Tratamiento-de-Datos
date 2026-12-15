@@ -1,0 +1,4 @@
+split,n,majority_code,majority_name,accuracy,macro_f1
+train,22387,49,biological sciences,0.10832179389824452,0.005012049587255134
+validation,4797,49,biological sciences,0.10819262038774234,0.0050066562481912375
+test,4798,49,biological sciences,0.10837849103793247,0.005014416447285947
