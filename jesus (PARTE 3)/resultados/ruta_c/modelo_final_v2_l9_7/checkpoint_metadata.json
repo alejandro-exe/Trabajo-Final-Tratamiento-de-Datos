@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "epoch": 8,
+  "validation_macro_f1": 0.42354614105179766,
+  "config": {
+    "route": "C",
+    "label_level": 2,
+    "run_id": "rc-grid-v1-l2-r07-lr5em05-ebs8-e10-wd0p1-ml512-s42",
+    "config_key": "71b08ac03f4aada2",
+    "matrix_row": 7,
+    "pretrained_checkpoint": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_length": 512,
+    "truncation": true,
+    "padding": "dynamic",
+    "training": {
+      "epoch": 8,
+      "seed": 42,
+      "precision": "bf16"
+    }
+  }
+}

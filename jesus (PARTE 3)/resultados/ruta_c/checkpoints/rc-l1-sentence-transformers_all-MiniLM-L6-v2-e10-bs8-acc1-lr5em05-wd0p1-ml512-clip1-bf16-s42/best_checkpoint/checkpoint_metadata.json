@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "epoch": 3,
+  "validation_macro_f1": 0.6649754174688821,
+  "config": {
+    "route": "C",
+    "representation": "transformer_finetuned",
+    "pretrained_checkpoint": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_type": "bert",
+    "num_labels": 6,
+    "label2id": {
+      "21": 0,
+      "23": 1,
+      "25": 2,
+      "27": 3,
+      "29": 4,
+      "31": 5
+    },
+    "id2label": {
+      "0": "21",
+      "1": "23",
+      "2": "25",
+      "3": "27",
+      "4": "29",
+      "5": "31"
+    },
+    "max_length": 512,
+    "truncation": true,
+    "padding": "dynamic",
+    "label_level": 1,
+    "run_id": "rc-l1-sentence-transformers_all-MiniLM-L6-v2-e10-bs8-acc1-lr5em05-wd0p1-ml512-clip1-bf16-s42",
+    "classes": [
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31"
+    ],
+    "training": {
+      "epoch": 3,
+      "seed": 42,
+      "precision": "bf16"
+    }
+  }
+}
