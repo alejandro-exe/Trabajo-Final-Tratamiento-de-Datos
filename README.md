@@ -2,7 +2,16 @@
 
 Andrea Medrano Romera · Daniel Fernández Alonso · Jesús Lapastora Núñez · Alejandro Tolosa Cabrero
 
-Trabajo final de Tratamiento de Datos. El objetivo es predecir, a partir del resumen de un proyecto H2020 (CORDIS), su disciplina científica en la taxonomía EuroSciVoc. La tarea principal es el nivel 2 (39 clases); el nivel 1 (6 clases) sirve como comparación. Se comparan tres representaciones del texto (TF-IDF, Word2Vec y embeddings de MiniLM) con un clasificador lineal, redes neuronales en PyTorch y el ajuste fino de un Transformer. La evaluación usa macro-F1 sobre un conjunto de test que no interviene en ninguna decisión, con bootstrap pareado y un análisis de los errores sobre la propia taxonomía.
+Proyecto final de Procesamiento de Datos (Máster en Ingeniería de Telecomunicación). El objetivo es predecir, a partir del resumen de un proyecto H2020 (CORDIS), su disciplina científica en la taxonomía EuroSciVoc. La tarea principal es el nivel 2 (39 clases); el nivel 1 (6 clases) sirve como comparación. Se comparan tres representaciones del texto (TF-IDF, Word2Vec y embeddings de MiniLM) con un clasificador lineal, redes neuronales en PyTorch y el ajuste fino de un Transformer. La evaluación usa macro-F1 sobre un conjunto de test que no interviene en ninguna decisión, con bootstrap pareado y un análisis de los errores sobre la propia taxonomía.
+
+| Carpeta | Contenido | Responsable |
+|---|---|---|
+| [`01_datos_y_eda`](01_datos_y_eda) | Carga de datos, etiquetas, partición, análisis exploratorio y baseline | Andrea |
+| [`02_representaciones_y_clasificacion`](02_representaciones_y_clasificacion) | TF-IDF, Word2Vec, embeddings contextuales, LinearSVC, comparación de encoders y clustering | Dani |
+| [`03_redes_neuronales`](03_redes_neuronales) | MLP en PyTorch (rutas A y B) y fine-tuning del Transformer (ruta C) | Jesús |
+| [`04_evaluacion_comparativa`](04_evaluacion_comparativa) | Comparación de modelos, incertidumbre, errores y análisis del clustering | Alejandro |
+
+Los datos preparados, las matrices de las representaciones y los modelos lineales pesan demasiado para el repositorio y están en las [releases](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases): [`resultados_parte1`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte1) y [`resultados_parte2`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte2). En [§8](#8-reproducción) se explica qué contiene cada una y dónde se descomprime.
 
 ## Índice
 
@@ -20,7 +29,7 @@ Trabajo final de Tratamiento de Datos. El objetivo es predecir, a partir del res
 
 ### 1.1 Etiquetado
 
-El fichero de proyectos tiene 35 378 filas y 19 variables, sin filas ni identificadores duplicados. Cada proyecto trae uno o varios códigos EuroSciVoc. Para construir la etiqueta se recorren sus códigos en el orden original y se toma la primera categoría que tiene ancestro de nivel 2; su raíz da la etiqueta de nivel 1. La entrada de los modelos es únicamente el resumen: no se usan `topic` ni otras columnas que puedan revelar la etiqueta.
+El fichero de proyectos tiene 35 378 filas y 19 variables (13 de texto, 2 enteras, 2 decimales y 2 fechas), sin filas ni identificadores duplicados. Cada proyecto trae uno o varios códigos EuroSciVoc. Para construir la etiqueta se recorren sus códigos en el orden original y se toma la primera categoría que tiene ancestro de nivel 2; su raíz da la etiqueta de nivel 1. La entrada de los modelos es únicamente el resumen: no se usan `topic` ni otras columnas que puedan revelar la etiqueta.
 
 | Paso | Proyectos | % |
 |---|---:|---:|
@@ -32,7 +41,16 @@ El fichero de proyectos tiene 35 378 filas y 19 variables, sin filas ni identifi
 
 La cifra orientativa del enunciado (90,31 %) corresponde a mirar solo el primer código. La diferencia son 31 proyectos cuyo primer código es demasiado general, pero que tienen otro posterior válido; se aplica la regla tal como está escrita.
 
-Otras ausencias relevantes: `summary` falta en 1 proyecto, `publicationID` en el 51,35 %, `patentID` en el 97,52 % y `masterCall` en el 57,54 %.
+Valores ausentes (el resto de variables está completo):
+
+| Variable | Ausentes | % |
+|---|---:|---:|
+| `patentID` | 34 499 | 97,52 |
+| `masterCall` | 20 358 | 57,54 |
+| `publicationID` | 18 166 | 51,35 |
+| `euroSciVocCode` | 3 326 | 9,40 |
+| `startDate`, `endDate` | 11 | 0,03 |
+| `summary` | 1 | < 0,01 |
 
 El **67,8 %** de los proyectos tiene más de una categoría de nivel 2 válida, aunque solo se usa la primera. Es coherente con el «~68 %» del enunciado y es clave para interpretar los errores (§4.7).
 
@@ -61,11 +79,25 @@ Los resúmenes tienen 265 palabras de media y una mediana de 276 (rango 1–587)
 
 | | |
 |---|---|
-| ![Clases de nivel 2](<figuras/clases_nivel2.png>) | ![Clases de nivel 1](<figuras/clases_nivel1.png>) |
-| ![Longitud de los resúmenes](<figuras/longitud_resumenes.png>) | ![Proyectos por año](<figuras/proyectos_por_anio.png>) |
-| ![Países coordinadores](<figuras/paises.png>) | ![Términos frecuentes](<figuras/terminos_frecuentes.png>) |
+| ![Clases de nivel 2](01_datos_y_eda/figuras/clases_nivel2.png) | ![Clases de nivel 1](01_datos_y_eda/figuras/clases_nivel1.png) |
+| ![Longitud de los resúmenes](01_datos_y_eda/figuras/longitud_resumenes.png) | ![Proyectos por año](01_datos_y_eda/figuras/proyectos_por_anio.png) |
+| ![Países coordinadores](01_datos_y_eda/figuras/paises.png) | ![Términos frecuentes](01_datos_y_eda/figuras/terminos_frecuentes.png) |
 
-![Nube de palabras](<figuras/nube_palabras.png>)
+![Nube de palabras](01_datos_y_eda/figuras/nube_palabras.png)
+
+Los términos más frecuentes (*project*, *new*, *research*, *based*, *data*) son vocabulario común de las propuestas y apenas distinguen disciplinas. Para ver qué contiene cada clase se eligió en train el proyecto más parecido a la media TF-IDF de su clase. Algunos ejemplos (la lista de las 39 clases está en `ejemplos_por_clase.csv`, en la release `resultados_parte1`):
+
+| Clase de nivel 2 | Proyecto | Título |
+|---|---|---|
+| biological sciences | 724824 | *Algorithms and experimental tools for integrating very large-scale single cell genomics data* |
+| computer and information sciences | 855978 | *KIProtect: The security layer for data science and artificial intelligence* |
+| environmental engineering | 808585 | *A smart energy management system for energy transfers and improved grid efficiency* |
+| clinical medicine | 660060 | *Bioinformatic approaches to identify and detect both disease- and drug-related genomic alterations in breast cancer patients* |
+| sociology | 891932 | *Gender, Migration and Illiteracy. Policy and Practice for Social Integration* |
+| mathematics | 833802 | *Resonances and Zeta Functions in Smooth Ergodic Theory and Geometry* |
+| other medical sciences | 723718 | *A regional history of medicine in the modern Middle East, 1830-1960* |
+
+El último ejemplo, de la clase más pequeña, también tiene asignada *history and archaeology*, pero la regla toma la primera categoría: ya se ve aquí el coste de la etiqueta única.
 
 ## 2. Representaciones y clasificador lineal
 
@@ -74,11 +106,27 @@ Todo lo que se aprende del corpus (vocabulario, IDF, Word2Vec y escaladores) se 
 | Representación | Decisiones principales |
 |---|---|
 | TF-IDF | Minúsculas, palabras alfabéticas de 3 o más letras, sin stopwords inglesas y con stemming Snowball. Unigramas y bigramas, `min_df=5`, `max_df=0.8`, frecuencia sublineal y normalización L2. 119 739 términos en matrices dispersas |
-| Word2Vec | Skip-gram entrenado solo con train (100 dimensiones, ventana 5, `min_count=5`, 5 épocas). Cada documento es la media de sus palabras conocidas, después escalada. Vocabulario de 18 892 términos; el 3,0 % de los tokens de validation son desconocidos |
-| MiniLM congelado | [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) sobre el texto original, con pesos congelados. Media de la última capa sin *padding* (384 dimensiones). Hasta 512 tokens: solo 28 de 31 982 resúmenes se truncan |
+| Word2Vec | Mismo preprocesado que TF-IDF. Skip-gram entrenado solo con train (100 dimensiones, ventana 5, `min_count=5`, 5 épocas). Cada documento es la media de sus palabras conocidas, después estandarizada con `StandardScaler`. Vocabulario de 18 892 términos; las palabras fuera de vocabulario se omiten (3,0 % de los tokens en validation y en test) |
+| MiniLM congelado | [`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) sobre el texto original, con pesos congelados. Media de la última capa sin *padding* (384 dimensiones). Hasta 512 tokens; lo que sobra se corta por el final: solo 28 de 31 982 resúmenes se truncan |
 | BERT-Tiny congelado (extensión) | [`bert_uncased_L-2_H-128_A-2`](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2) (2 capas y 128 dimensiones), con el mismo procedimiento |
 
+Dos comprobaciones sobre estas decisiones:
+
+- **`max_df=0.8` no llega a eliminar ningún término.** La raíz más frecuente, *develop*, aparece en el 69 % de los resúmenes de train, y *project*, en el 64 %. Las expresiones repetitivas del corpus las atenúa el IDF, no la poda.
+- **Solo un resumen de 31 982 queda sin ningún token utilizable.** Está en train y su texto es únicamente «H2020»; en Word2Vec recibe el vector cero antes de estandarizar.
+
 Sobre cada representación se entrena un LinearSVC con `class_weight="balanced"`, eligiendo C ∈ {0,1; 1; 10} con el macro-F1 de validation (en caso de empate, el menor C).
+
+| Macro-F1 de validation | C = 0,1 | C = 1 | C = 10 |
+|---|---:|---:|---:|
+| TF-IDF | 0,3983 | **0,4120** | 0,3702 |
+| MiniLM congelado | **0,3253** | 0,3241 | 0,3093 |
+| Word2Vec | **0,2761** | 0,2737 | 0,2740 |
+| BERT-Tiny congelado (extensión) | 0,2226 | **0,2236** | 0,2221 |
+
+Solo TF-IDF es sensible a C. En las representaciones densas la curva es casi plana y en dos de ellas el mejor valor es el menor de la rejilla, así que no se descarta que un C más pequeño mejorase algo.
+
+Con el C elegido:
 
 | Representación | C | Macro-F1 validation | Accuracy validation | Macro-F1 test | Accuracy test |
 |---|---:|---:|---:|---:|---:|
@@ -89,7 +137,9 @@ Sobre cada representación se entrena un LinearSVC con `class_weight="balanced"`
 
 | | |
 |---|---|
-| ![Comparación de representaciones](<figuras/comparacion_representaciones.png>) | ![Comparación de encoders](<figuras/comparacion_encoders.png>) |
+| ![Macro-F1 por representación](02_representaciones_y_clasificacion/figuras/comparacion_representaciones.png) | ![Accuracy por representación](02_representaciones_y_clasificacion/figuras/comparacion_accuracy.png) |
+
+<img src="02_representaciones_y_clasificacion/figuras/curvas_validacion_svm.png" alt="Curvas de validación de C" width="640">
 
 TF-IDF gana con claridad, y validation y test casi coinciden. En resúmenes técnicos, los términos de dominio muy específicos discriminan mucho y un modelo lineal los aprovecha bien. Word2Vec pierde el orden al promediar y se entrenó con un corpus pequeño; MiniLM aporta contexto, pero sus pesos no están adaptados a la tarea. MiniLM admite 512 posiciones, aunque su configuración habitual en SentenceTransformers limita a 256; aquí se usaron 512. En CPU, extraer TF-IDF tardó 105 s y extraer MiniLM, 14 695 s.
 
@@ -99,7 +149,7 @@ Las tres rutas siguen las mismas reglas: selección solo por macro-F1 de validat
 
 ### 3.1 Ruta A · MLP sobre Word2Vec
 
-Tras tres runs manuales se evaluó una muestra reproducible de 20 configuraciones de un espacio de 30 720, y las tres finalistas se repitieron con cinco semillas:
+Tras tres runs manuales se evaluó una muestra reproducible de 20 configuraciones de un espacio de 30 720: 5 arquitecturas (64, 128, 256, 128-64 y 256-128), 4 activaciones, 4 valores de dropout, con o sin ponderación de clases, 4 optimizadores, 4 tasas de aprendizaje, 4 valores de weight decay y 3 tamaños de batch. Las tres finalistas se repitieron con cinco semillas (7, 17, 73, 101 y 137):
 
 | Finalista | Macro-F1 validation (media ± desviación) |
 |---|---:|
@@ -107,7 +157,7 @@ Tras tres runs manuales se evaluó una muestra reproducible de 20 configuracione
 | 2 (`class_weight="balanced"`) | 0,2933 ± 0,0019 |
 | 3 (`class_weight="balanced"`) | 0,2931 ± 0,0031 |
 
-Las diferencias entre finalistas son menores que la variación entre semillas, así que se eligió la de mejor media y accuracy: 100 → 128 → 39, LeakyReLU, dropout 0,3, Adam con lr 1e-3 y batch 256. El nivel 1 usa la misma configuración.
+Las diferencias entre finalistas son menores que la variación entre semillas, así que se eligió la de mejor media y accuracy: 100 → 128 → 39, LeakyReLU, dropout 0,3, Adam con lr 1e-3 y batch 256. El modelo final es el de la semilla 42. El nivel 1 usa la misma configuración.
 
 | Nivel | Época | Macro-F1 validation | Macro-F1 test | Accuracy test |
 |---|---:|---:|---:|---:|
@@ -116,28 +166,56 @@ Las diferencias entre finalistas son menores que la variación entre semillas, a
 
 ### 3.2 Ruta B · MLP sobre MiniLM congelado
 
-En exploraciones previas se fijaron AdamW (lr 1e-3, weight decay 1e-2), activación sigmoide, dropout 0,1, sin ponderación y batch 512; con lr 1e-4 el macro-F1 caía a ~0,10. La búsqueda final varió solo el tamaño de la red (5 configuraciones × 5 semillas). Ganó una capa oculta de 256, con un macro-F1 medio de 0,2857 ± 0,0018.
+En exploraciones previas se fijaron AdamW (lr 1e-3, weight decay 1e-2), activación sigmoide, dropout 0,1, sin ponderación y batch 512; con lr 1e-4 el macro-F1 caía a ~0,10. La búsqueda final varió solo el tamaño de la red (5 configuraciones × 5 semillas):
+
+| Capas ocultas | Macro-F1 validation (media ± desviación) |
+|---|---:|
+| **256** | **0,2857 ± 0,0018** |
+| 128 | 0,2621 ± 0,0027 |
+| 256-128 | 0,2399 ± 0,0009 |
+| 64 | 0,2361 ± 0,0052 |
+| 128-64 | 0,2068 ± 0,0050 |
+
+Ganó una capa oculta de 256; añadir una segunda capa empeora. El modelo final es el de la semilla 73, la mejor de las cinco.
 
 | Nivel | Época | Macro-F1 validation | Macro-F1 test | Accuracy test |
 |---|---:|---:|---:|---:|
 | 2 | 30 | 0,288 | 0,296 | 0,483 |
 | 1 | 26 | 0,606 | 0,588 | 0,652 |
 
-El batch de 512 se fijó porque mejoraba la loss, pero en validation un batch más pequeño daba más macro-F1:
+El batch de 512 se fijó en las exploraciones previas, pero con la semilla 42 un batch más pequeño da más macro-F1 y menos loss en validation:
 
-| Batch | Máximo macro-F1 de validation |
-|---:|---:|
-| 128 | **0,322** |
-| 256 | 0,310 |
-| 512 | 0,287 |
+| Batch | Máximo macro-F1 de validation | Mínima loss de validation |
+|---:|---:|---:|
+| 128 | **0,322** | **1,710** |
+| 256 | 0,310 | 1,719 |
+| 512 | 0,286 | 1,740 |
 
-Con 128, la MLP habría alcanzado a LinearSVC con MiniLM (0,325). No se cambió después de ver test y se recoge como limitación.
+Con batch 512, la mejor época es la 29 o la 30 en las cinco semillas: la red parece no haber terminado de converger. Con 128, la MLP casi habría alcanzado a LinearSVC con MiniLM (0,325). No se cambió después de ver test y se recoge como limitación.
 
-![Búsquedas de la ruta C y efecto del batch en la ruta B](<figuras/curvas_busquedas_c_y_batch_b.png>)
+![Búsquedas de la ruta C y efecto del batch en la ruta B](04_evaluacion_comparativa/resultados/figuras/curvas_busquedas_c_y_batch_b.png)
 
 ### 3.3 Ruta C · fine-tuning de MiniLM
 
 Se ajusta `all-MiniLM-L6-v2` como clasificador con Hugging Face, sobre el texto original (hasta 512 tokens), con AdamW y precisión BF16. Para explorar tasa de aprendizaje, batch, épocas y weight decay con pocos runs se usaron tres diseños Taguchi L9: en el primero, épocas y weight decay quedaron confundidos, así que el segundo fijó 10 épocas; el tercero usó batch 32 con acumulación y terminó 7 de sus 9 runs. Entre los 25 runs completos, solo con validation, ganó lr 5e-5, batch 8, weight decay 0,1 y 10 épocas, con la mejor época en la 8. El nivel 1 usa la misma configuración, sin búsqueda propia.
+
+Segundo diseño L9 (10 épocas, una semilla; el batch efectivo es 8 por los pasos de acumulación):
+
+| lr | Batch efectivo | Weight decay | Mejor época | Macro-F1 validation |
+|---|---:|---:|---:|---:|
+| 1e-5 | 8 | 0 | 10 | 0,348 |
+| 1e-5 | 16 | 0,01 | 10 | 0,295 |
+| 1e-5 | 32 | 0,1 | 10 | 0,277 |
+| 2e-5 | 8 | 0,01 | 10 | 0,407 |
+| 2e-5 | 16 | 0,1 | 9 | 0,352 |
+| 2e-5 | 32 | 0 | 10 | 0,322 |
+| **5e-5** | **8** | **0,1** | **8** | **0,424** |
+| 5e-5 | 16 | 0 | 9 | 0,422 |
+| 5e-5 | 32 | 0,01 | 10 | 0,401 |
+
+En esta tabla, una tasa de aprendizaje mayor y un batch menor siempre mejoran el resultado (el weight decay cambia a la vez, así que su efecto no se puede separar). La ganadora está en los dos extremos de la rejilla, por lo que el óptimo podría quedar fuera de ella. La segunda mejor queda a 0,001: con una sola semilla no se distinguen.
+
+Resultado de la configuración elegida:
 
 | Nivel | Época | Macro-F1 validation | Macro-F1 test | Accuracy test |
 |---|---:|---:|---:|---:|
@@ -148,9 +226,9 @@ En la mejor época de nivel 2, el macro-F1 de train es 0,784 frente a 0,424 en v
 
 ### 3.4 Curvas de aprendizaje
 
-![Curvas de aprendizaje](<figuras/curvas_aprendizaje_finales.png>)
+![Curvas de aprendizaje](04_evaluacion_comparativa/resultados/figuras/curvas_aprendizaje_finales.png)
 
-En las rutas A y B, train y validation avanzan juntas y el macro-F1 de validation sigue subiendo despacio al final: no hay sobreajuste, y el límite lo pone la representación (y, en B, el batch). En la ruta C, la loss de validation sube desde la época 3–4 mientras su macro-F1 sigue mejorando hasta la 8: el modelo se vuelve más confiado, y más equivocado cuando falla, pero ordena mejor las clases. Como la métrica del proyecto es macro-F1, se selecciona por ella y no por la loss. En nivel 1 el máximo llega antes, en la época 3.
+En las rutas A y B, train y validation avanzan juntas y el macro-F1 de validation sigue subiendo despacio al final: no hay sobreajuste, y el límite lo pone la representación (y, en B, el batch). En la ruta C de nivel 2, la loss de validation toca su mínimo en la época 4 y después sube, mientras su macro-F1 sigue mejorando hasta la 8: el modelo se vuelve más confiado, y más equivocado cuando falla, pero ordena mejor las clases. Como la métrica del proyecto es macro-F1, se selecciona por ella y no por la loss. En nivel 1 ocurre antes: la loss es mínima en la época 2 y el macro-F1, máximo en la 3.
 
 Las curvas de nivel 2 de las rutas A y B se recuperaron reentrenando la misma configuración y semilla; sus métricas finales coinciden con las del checkpoint (diferencia < 1e-8). El resto son los historiales originales.
 
@@ -168,13 +246,13 @@ La métrica principal es **macro-F1**: con 39 clases muy desbalanceadas, la accu
 
 | Modelo | Macro-F1 N2 [IC 95 %] | Accuracy N2 | Macro-F1 N1 [IC 95 %] | Accuracy N1 |
 |---|---|---:|---|---:|
-| LinearSVC · TF-IDF | **0,406** [0,378–0,436] | 0,546 | 0,633 [0,614–0,651] | 0,676 |
+| LinearSVC · TF-IDF | **0,406** [0,378–0,436] | 0,546 | 0,633 [0,614–0,650] | 0,675 |
 | Fine-tuning · MiniLM (ruta C) | 0,391 [0,367–0,418] | **0,550** | **0,666** [0,647–0,684] | **0,716** |
 | LinearSVC · MiniLM congelado | 0,321 [0,306–0,335] | 0,427 | 0,584 [0,567–0,602] | 0,632 |
-| MLP · Word2Vec (ruta A) | 0,306 [0,289–0,327] | 0,482 | 0,592 [0,570–0,612] | 0,666 |
+| MLP · Word2Vec (ruta A) | 0,306 [0,289–0,326] | 0,482 | 0,592 [0,570–0,612] | 0,666 |
 | MLP · MiniLM congelado (ruta B) | 0,296 [0,281–0,316] | 0,483 | 0,588 [0,566–0,608] | 0,652 |
-| LinearSVC · Word2Vec | 0,278 [0,264–0,289] | 0,385 | 0,582 [0,564–0,598] | 0,626 |
-| LinearSVC · BERT-Tiny congelado (extensión) | 0,235 [0,223–0,246] | 0,324 | 0,552 [0,535–0,568] | 0,597 |
+| LinearSVC · Word2Vec | 0,278 [0,264–0,289] | 0,385 | 0,582 [0,564–0,598] | 0,625 |
+| LinearSVC · BERT-Tiny congelado (extensión) | 0,235 [0,222–0,246] | 0,324 | 0,552 [0,535–0,568] | 0,597 |
 | Baseline mayoritaria | 0,005 | 0,108 | 0,094 | 0,392 |
 
 Combinaciones evaluadas (macro-F1 de test en nivel 2 y, entre paréntesis, en nivel 1; «—»: no evaluada):
@@ -187,9 +265,9 @@ Combinaciones evaluadas (macro-F1 de test en nivel 2 y, entre paréntesis, en ni
 | MiniLM ajustado | — | — | 0,391 (0,666) |
 | BERT-Tiny congelado (extensión) | 0,235 (0,552) | — | — |
 
-| | |
-|---|---|
-| ![Macro-F1 por nivel](<figuras/macro_f1_niveles.png>) | ![Intervalos bootstrap](<figuras/bootstrap_ic_macro_f1.png>) |
+![Macro-F1 por nivel](04_evaluacion_comparativa/resultados/figuras/macro_f1_niveles.png)
+
+![Intervalos bootstrap](04_evaluacion_comparativa/resultados/figuras/bootstrap_ic_macro_f1.png)
 
 ### 4.3 Mejor configuración y diferencias reales
 
@@ -200,17 +278,17 @@ La semianchura de los intervalos pareados indica qué diferencia se separa del r
 | Nivel | Semianchura del IC 95 % pareado | Mediana |
 |---|---|---:|
 | 2 | 0,013–0,028 | 0,026 |
-| 1 | 0,012–0,023 | — |
+| 1 | 0,012–0,023 | 0,018 |
 
 Con 4 798 proyectos de test, una diferencia de macro-F1 menor de unas tres centésimas entre modelos de calidad parecida no es interpretable (unas dos en nivel 1).
 
 | Comparación (nivel 2) | Diferencia | IC 95 % | p (Holm) | ¿Real? |
 |---|---:|---|---:|---|
-| TF-IDF − ruta C | +0,015 | [−0,010; 0,042] | 0,62 | No distinguibles |
+| TF-IDF − ruta C | +0,015 | [−0,010; 0,041] | 0,62 | No distinguibles |
 | Ruta C − LinearSVC · MiniLM congelado | +0,070 | [0,045; 0,101] | < 0,001 | Sí |
 | Ruta C − MLP · MiniLM congelado | +0,096 | [0,067; 0,120] | < 0,001 | Sí |
 | TF-IDF − LinearSVC · MiniLM congelado | +0,085 | [0,060; 0,113] | < 0,001 | Sí |
-| LinearSVC · MiniLM − LinearSVC · Word2Vec | +0,044 | [0,031; 0,057] | < 0,001 | Sí |
+| LinearSVC · MiniLM − LinearSVC · Word2Vec | +0,044 | [0,030; 0,057] | < 0,001 | Sí |
 | MLP · Word2Vec − LinearSVC · Word2Vec | +0,028 | [0,013; 0,050] | 0,006 | Sí |
 | LinearSVC · MiniLM − MLP · MiniLM | +0,026 | [0,003; 0,041] | 0,080 | No tras Holm |
 | MLP · MiniLM − LinearSVC · Word2Vec | +0,018 | [0,003; 0,041] | 0,080 | No tras Holm |
@@ -232,7 +310,56 @@ Comparando la ruta C con TF-IDF según el número de proyectos de cada clase en 
 
 La ruta C empata o gana en las clases grandes y pierde sobre todo en las medianas. Las seis clases pequeñas tienen entre 1 y 9 ejemplos en test, así que su F1 individual es casi ruido, aunque cada una pesa 1/39 en el macro-F1.
 
-![F1 por clase](<figuras/f1_por_clase_nivel2.png>)
+![F1 por clase](04_evaluacion_comparativa/resultados/figuras/f1_por_clase_nivel2.png)
+
+<details>
+<summary><b>Precisión, recall y F1 de las 39 clases en test (TF-IDF y ruta C)</b></summary>
+
+| Clase de nivel 2 | Proyectos en test | TF-IDF: P | R | F1 | Ruta C: P | R | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| biological sciences | 520 | 0,67 | 0,61 | 0,64 | 0,63 | 0,65 | 0,64 |
+| computer and information sciences | 437 | 0,60 | 0,53 | 0,56 | 0,61 | 0,50 | 0,55 |
+| physical sciences | 392 | 0,66 | 0,65 | 0,65 | 0,55 | 0,74 | 0,63 |
+| environmental engineering | 304 | 0,56 | 0,62 | 0,59 | 0,60 | 0,62 | 0,61 |
+| electrical engineering, electronic engineering, information engineering | 287 | 0,51 | 0,48 | 0,49 | 0,57 | 0,50 | 0,53 |
+| basic medicine | 287 | 0,57 | 0,61 | 0,59 | 0,58 | 0,67 | 0,62 |
+| economics and business | 285 | 0,66 | 0,51 | 0,57 | 0,66 | 0,57 | 0,61 |
+| clinical medicine | 283 | 0,55 | 0,64 | 0,59 | 0,61 | 0,62 | 0,61 |
+| chemical sciences | 238 | 0,52 | 0,46 | 0,49 | 0,43 | 0,44 | 0,44 |
+| sociology | 211 | 0,50 | 0,43 | 0,46 | 0,54 | 0,45 | 0,49 |
+| social geography | 172 | 0,56 | 0,62 | 0,59 | 0,61 | 0,66 | 0,63 |
+| earth and related environmental sciences | 153 | 0,55 | 0,65 | 0,60 | 0,55 | 0,45 | 0,49 |
+| materials engineering | 144 | 0,40 | 0,49 | 0,44 | 0,47 | 0,59 | 0,52 |
+| mathematics | 140 | 0,71 | 0,69 | 0,70 | 0,66 | 0,66 | 0,66 |
+| political sciences | 127 | 0,51 | 0,55 | 0,53 | 0,56 | 0,57 | 0,56 |
+| medical biotechnology | 106 | 0,59 | 0,67 | 0,63 | 0,66 | 0,58 | 0,61 |
+| health sciences | 93 | 0,36 | 0,34 | 0,35 | 0,47 | 0,33 | 0,39 |
+| mechanical engineering | 85 | 0,31 | 0,36 | 0,34 | 0,36 | 0,32 | 0,34 |
+| agriculture, forestry, and fisheries | 69 | 0,36 | 0,46 | 0,40 | 0,37 | 0,38 | 0,37 |
+| history and archaeology | 52 | 0,38 | 0,58 | 0,46 | 0,32 | 0,50 | 0,39 |
+| civil engineering | 48 | 0,35 | 0,35 | 0,35 | 0,35 | 0,27 | 0,31 |
+| languages and literature | 46 | 0,50 | 0,63 | 0,56 | 0,57 | 0,50 | 0,53 |
+| psychology | 43 | 0,28 | 0,26 | 0,27 | 0,34 | 0,23 | 0,28 |
+| nanotechnology | 37 | 0,36 | 0,46 | 0,40 | 0,33 | 0,43 | 0,38 |
+| philosophy, ethics and religion | 35 | 0,55 | 0,69 | 0,61 | 0,47 | 0,49 | 0,48 |
+| other engineering and technologies | 33 | 0,32 | 0,36 | 0,34 | 0,25 | 0,18 | 0,21 |
+| arts | 29 | 0,44 | 0,41 | 0,43 | 0,25 | 0,41 | 0,31 |
+| law | 22 | 0,44 | 0,36 | 0,40 | 0,30 | 0,36 | 0,33 |
+| educational sciences | 20 | 0,40 | 0,40 | 0,40 | 0,50 | 0,20 | 0,29 |
+| animal and dairy science | 20 | 0,29 | 0,45 | 0,35 | 0,35 | 0,40 | 0,37 |
+| chemical engineering | 19 | 0,29 | 0,11 | 0,15 | 0,50 | 0,05 | 0,10 |
+| medical engineering | 19 | 0,13 | 0,11 | 0,12 | 0,29 | 0,42 | 0,34 |
+| industrial biotechnology | 14 | 0,11 | 0,07 | 0,09 | 0,10 | 0,07 | 0,08 |
+| other humanities | 9 | 1,00 | 0,11 | 0,20 | 0,22 | 0,22 | 0,22 |
+| media and communications | 6 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 |
+| agricultural biotechnology | 5 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 |
+| environmental biotechnology | 4 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 |
+| veterinary sciences | 3 | 1,00 | 0,33 | 0,50 | 0,33 | 0,33 | 0,33 |
+| other medical sciences | 1 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 |
+
+El resto de modelos está en [`comparacion_por_clase.csv`](04_evaluacion_comparativa/resultados/comparacion_por_clase.csv).
+
+</details>
 
 | Modelo | Clases de nivel 2 nunca predichas en test |
 |---|---|
@@ -242,7 +369,7 @@ La ruta C empata o gana en las clases grandes y pierde sobre todo en las mediana
 | MLP · MiniLM congelado | 9, tres de ellas con 14–19 ejemplos en test |
 | LinearSVC sobre representaciones densas | 0 |
 
-Las MLP tienen más accuracy que los LinearSVC densos pero menos macro-F1, porque dejan de predecir varias clases. No se debe solo a no ponderar las clases: en la ruta A, las variantes ponderadas obtuvieron el mismo macro-F1 (§3.1). En la ruta B influye además el batch (§3.2). Es un ejemplo directo de por qué no se puede seleccionar con accuracy.
+Las MLP tienen más accuracy que los LinearSVC densos (0,48 frente a 0,39 con Word2Vec y 0,43 con MiniLM), pero esa ventaja no se traslada al macro-F1: sube 0,028 con Word2Vec y baja 0,026 con MiniLM, porque dejan de predecir varias clases. No se debe solo a no ponderar las clases: en la ruta A, las variantes ponderadas obtuvieron el mismo macro-F1 (§3.1). En la ruta B influye además el batch (§3.2). Es un ejemplo directo de por qué no se puede seleccionar con accuracy.
 
 ### 4.5 Nivel 1 frente a nivel 2
 
@@ -290,17 +417,19 @@ Entrenar un modelo propio de nivel 1 importa. Si se lleva la predicción de nive
 
 El ranking cambia en la cabeza. En nivel 2, TF-IDF y la ruta C no se distinguen; en nivel 1, la ruta C es la mejor, con ventaja significativa y en las seis clases. Lo que no cambia es que ambas quedan por encima de todas las configuraciones densas congeladas, que en nivel 1 se igualan: la ventaja de MiniLM sobre Word2Vec con LinearSVC pasa de +0,044 a +0,002 (IC [−0,010; 0,014]). Una explicación plausible, no verificada, es el tamaño de las clases: con 6 clases y cientos de ejemplos por clase desaparecen las clases medianas y pequeñas en las que la ruta C perdía en nivel 2 (§4.4).
 
-![Matrices de confusión de nivel 1](<figuras/cm_nivel1_mejores.png>)
+![Matrices de confusión de nivel 1](04_evaluacion_comparativa/resultados/figuras/cm_nivel1_mejores.png)
 
 ### 4.6 Matrices de confusión
 
 Se muestran para el mejor modelo de cada familia según validation. Las filas están normalizadas y las clases de nivel 2 se agrupan por su rama de nivel 1: los recuadros marcan las clases hermanas.
 
-| | |
-|---|---|
-| ![Matriz de confusión de la ruta C](<figuras/cm_n2_Fine-tuning_MiniLM_ajustado.png>) | ![Matriz de confusión de TF-IDF](<figuras/cm_n2_LinearSVC_TF-IDF.png>) |
+Mejor configuración (ruta C, fine-tuning de MiniLM):
 
-![Matriz de confusión de MLP sobre Word2Vec](<figuras/cm_n2_MLP_Word2Vec.png>)
+![Matriz de confusión de la ruta C](04_evaluacion_comparativa/resultados/figuras/cm_n2_Fine-tuning_MiniLM_ajustado.png)
+
+| LinearSVC · TF-IDF | MLP · Word2Vec |
+|---|---|
+| ![Matriz de confusión de TF-IDF](04_evaluacion_comparativa/resultados/figuras/cm_n2_LinearSVC_TF-IDF.png) | ![Matriz de confusión de MLP sobre Word2Vec](04_evaluacion_comparativa/resultados/figuras/cm_n2_MLP_Word2Vec.png) |
 
 Pares más confundidos por la ruta C («otra asignada»: parte de esos errores en que la clase predicha es otra categoría del proyecto):
 
@@ -329,22 +458,30 @@ Para cada modelo de nivel 2 en test: el porcentaje de errores entre clases herma
 
 Un tercio de los errores cae entre clases hermanas, frente a un 20 % esperable al azar. Los otros dos tercios cruzan de rama, sobre todo entre medicina y biología y entre informática, ingeniería eléctrica y física (§4.6): son fronteras interdisciplinares que la taxonomía separa en ramas distintas. Más revelador es que casi la mitad de los errores de los dos mejores modelos predicen una categoría que el proyecto sí tiene asignada, frente al 12 % del baseline. Buena parte del error no es del modelo, sino de la etiqueta única. La accuracy que acepta cualquier categoría es solo una cota superior, porque el protocolo exige la primera.
 
-![Errores y taxonomía](<figuras/errores_taxonomia.png>)
+![Errores y taxonomía](04_evaluacion_comparativa/resultados/figuras/errores_taxonomia.png)
 
 ## 5. Extensiones
 
-### 5.1 Clustering frente a la taxonomía
+Se desarrollan dos de las extensiones propuestas en el enunciado: la 6, *¿La estructura no supervisada recupera la taxonomía?* (§5.1), y la 8, *Comparación de embeddings contextuales* (§5.2). En los nombres de archivos y en las figuras aparecen como `ext5` y «ext. 4», la numeración interna del equipo.
 
-Esta es la extensión principal. Los embeddings congelados de train se agruparon con MiniBatchKMeans (k = 39, sin etiquetas) y se asignaron grupos a validation; después se analizó dónde discrepan los grupos de EuroSciVoc. No se reentrena nada y no se usa test.
+### 5.1 Extensión 6 · Clustering frente a la taxonomía
+
+Los embeddings congelados de train se agruparon con MiniBatchKMeans (k = 39, sin etiquetas) y se asignaron grupos a validation; después se analizó dónde discrepan los grupos de EuroSciVoc. No se reentrena nada y no se usa test.
 
 | Encoder | ARI N2 | NMI N2 | ARI N1 | NMI N1 | Homogeneidad N2 | Completitud N2 |
 |---|---:|---:|---:|---:|---:|---:|
 | MiniLM | 0,093 | 0,301 | 0,037 | 0,187 | 0,323 | 0,281 |
 | BERT-Tiny | 0,095 | 0,283 | 0,041 | 0,185 | 0,306 | 0,263 |
 
+| | |
+|---|---|
+| ![ARI y NMI por encoder](02_representaciones_y_clasificacion/figuras/comparacion_clustering.png) | ![Grupos de MiniLM proyectados con PCA](02_representaciones_y_clasificacion/figuras/visualizacion_clustering_minilm.png) |
+
+La proyección a dos dimensiones es solo orientativa, pero ya se ve que los grupos se solapan (la de BERT-Tiny está en [`visualizacion_clustering_bert.png`](02_representaciones_y_clasificacion/figuras/visualizacion_clustering_bert.png)).
+
 Todos los valores están muy por encima del azar (con los grupos permutados, el percentil 97,5 es ARI ≤ 0,001 y NMI ≤ 0,047), pero el acuerdo es bajo: los grupos reflejan cierta estructura temática, no la taxonomía. Frente al nivel 1, el ARI es menor, en parte porque comparar 39 grupos con 6 clases penaliza el índice.
 
-![Contingencia grupos × clases](<figuras/ext5_contingencia_grupos_clases.png>)
+![Contingencia grupos × clases](04_evaluacion_comparativa/resultados/figuras/ext5_contingencia_grupos_clases.png)
 
 Las clases generalistas se reparten entre muchos grupos y las humanidades son las más compactas:
 
@@ -360,9 +497,9 @@ Las clases generalistas se reparten entre muchos grupos y las humanidades son la
 | philosophy, ethics and religion | 3 | 0,60 |
 | history and archaeology | 2 | 0,71 |
 
-La pureza media de los grupos es 0,40 en nivel 2 y 0,62 en nivel 1. En 20 de los 39 grupos, las dos clases principales son hermanas. En 38 de 39, los proyectos minoritarios del grupo tienen la clase mayoritaria entre sus categorías con más frecuencia que en el conjunto de la partición; por ejemplo, el 45 % frente al 2 % en un grupo de historia y el 35 % frente al 3 % en uno de agricultura. Muchas «mezclas» son proyectos interdisciplinares que la regla de la primera categoría reparte entre clases distintas.
+La pureza media de los grupos es 0,40 en nivel 2 y 0,61 en nivel 1. En 20 de los 39 grupos, las dos clases principales son hermanas. En 38 de 39, los proyectos minoritarios del grupo tienen la clase mayoritaria entre sus categorías con más frecuencia que en el conjunto de la partición; por ejemplo, el 45 % frente al 2 % en un grupo de historia y el 35 % frente al 3 % en uno de agricultura. Muchas «mezclas» son proyectos interdisciplinares que la regla de la primera categoría reparte entre clases distintas.
 
-![Pureza y multietiqueta](<figuras/ext5_pureza_y_multietiqueta.png>)
+![Pureza y multietiqueta](04_evaluacion_comparativa/resultados/figuras/ext5_pureza_y_multietiqueta.png)
 
 Por último, para los 741 pares de clases se comparó la similitud de su reparto por grupos con su tasa de confusión en validation:
 
@@ -374,82 +511,165 @@ Por último, para los 741 pares de clases se comparó la similitud de su reparto
 
 En los tres casos p < 1e-50, y la similitud media de los pares hermanos es 0,39 frente a 0,16 de los no hermanos. Las clases que los modelos confunden son, en buena medida, las que ya están mezcladas sin usar etiquetas. Que la correlación siga siendo alta con TF-IDF y con la ruta C indica que la dificultad está en las propias clases y no solo en un modelo.
 
-![Clustering frente a confusión](<figuras/ext5_clustering_vs_confusion.png>)
+![Clustering frente a confusión](04_evaluacion_comparativa/resultados/figuras/ext5_clustering_vs_confusion.png)
 
 Limitaciones: una sola ejecución de k-means (semilla 42), k fijado en 39, solo hay grupos de validation, se usan embeddings congelados y las correlaciones son descriptivas.
 
-### 5.2 Extensiones exploratorias
+### 5.2 Extensión 8 · Comparación de embeddings contextuales
 
-Estas extensiones dan una primera respuesta, pero con limitaciones que impiden sacar conclusiones firmes.
+¿Cuánto depende el resultado del encoder elegido? Se repite el experimento de MiniLM con otro encoder congelado, BERT-Tiny, manteniendo todo lo demás: mismo texto original, misma media de la última capa, mismo límite de 512 tokens (se truncan los mismos 28 resúmenes), misma partición, mismo LinearSVC y misma búsqueda de C.
 
-**¿Qué aporta el texto?** Un `SGDClassifier` (hinge, `class_weight="balanced"`) para el nivel 2 con tres entradas: solo metadatos (coste, financiación, duración, número de países y país coordinador), solo resumen (TF-IDF de 10 000 términos) y ambos.
-
-| Entrada | Macro-F1 validation | Accuracy validation |
+| | MiniLM | BERT-Tiny |
 |---|---:|---:|
-| Solo metadatos | 0,020 | 0,047 |
-| Solo resumen | 0,351 | 0,440 |
-| Ambos | 0,338 | 0,432 |
+| Capas / dimensiones | 6 / 384 | 2 / 128 |
+| Macro-F1 nivel 2, validation | **0,325** | 0,224 |
+| Macro-F1 nivel 2, test | **0,321** | 0,235 |
+| Accuracy nivel 2, test | **0,427** | 0,324 |
+| Macro-F1 nivel 1, test | **0,584** | 0,552 |
+| ARI / NMI del clustering, nivel 2 | 0,093 / 0,301 | 0,095 / 0,283 |
+| Pureza media de los grupos, nivel 2 | 0,40 | 0,34 |
+| Extracción en CPU | 14 695 s | 602 s |
 
-En test, la variante de solo resumen obtiene 0,327. Los metadatos casi no informan de la disciplina. Con ellos, la accuracy queda por debajo del baseline, probablemente porque la ponderación empuja hacia las clases pequeñas; aun así, su macro-F1 supera al del baseline. El modelo de texto no es el del proyecto (0,412 en validation), sino un SGD sin ajustar.
+<img src="02_representaciones_y_clasificacion/figuras/comparacion_encoders.png" alt="Comparación de encoders congelados" width="560">
 
-**Número de publicaciones.** Ridge sobre `log1p(publicaciones)`:
+| Diferencia MiniLM − BERT-Tiny en test | Macro-F1 | IC 95 % | p (Holm) |
+|---|---:|---|---:|
+| Nivel 2 | +0,087 | [0,073; 0,100] | < 0,001 |
+| Nivel 1 | +0,032 | [0,018; 0,047] | < 0,001 |
 
-| Entrada | MAE validation | MAE test |
-|---|---:|---:|
-| Coste, financiación y duración | 6,84 | — |
-| Lo anterior + resumen | 6,60 | 6,25 |
+- **La elección del encoder sí importa.** MiniLM gana en los dos niveles y la diferencia es mayor que la incertidumbre del test. En nivel 2 es casi tres veces la de nivel 1, coherente con que separar 39 clases exija más de la representación que separar 6.
+- **El encoder pequeño no compensa.** BERT-Tiny extrae los vectores unas 24 veces más rápido, pero queda también por debajo de Word2Vec con el mismo clasificador (0,278 en nivel 2 y 0,582 en nivel 1).
+- **Sin etiquetas, la diferencia casi desaparece.** El acuerdo de los grupos con la taxonomía es similar en ambos, aunque los de MiniLM son algo más puros. La ventaja de MiniLM aparece sobre todo al entrenar un clasificador con etiquetas.
 
-Falta un baseline trivial para saber si un MAE de ~6,6 es bueno, y un identificador de publicaciones vacío se interpreta como cero publicaciones.
-
-**¿Ayuda la jerarquía?** Naive Bayes multinomial sobre TF-IDF, plano (39 clases) o jerárquico (primero el nivel 1 y después un modelo por rama):
-
-| Enfoque | Macro-F1 validation | Macro-F1 test |
-|---|---:|---:|
-| Plano | 0,158 | — |
-| Jerárquico | 0,175 | 0,189 |
-
-El clasificador base es mucho más débil que los del proyecto y la comparación no lleva intervalos, así que no permite afirmar que la jerarquía ayude a los modelos buenos.
-
-**Otro encoder.** BERT-Tiny congelado con el mismo procedimiento que MiniLM queda último (0,235 en test frente a 0,321; tablas de §2 y §4.2). Es un encoder mucho más pequeño (2 capas y 128 dimensiones frente a 6 y 384) y con otro preentrenamiento, así que la comparación no aísla una causa. SciBERT, que sería la comparación de dominio interesante, no se ejecutó.
-
-Las extensiones de clasificación multietiqueta y con modelos de lenguaje (zero-shot y few-shot) no se realizaron.
+Limitaciones: son solo dos encoders y difieren a la vez en tamaño, dimensiones y preentrenamiento, así que la comparación no aísla una causa. SciBERT, que sería la comparación de dominio interesante, no se ejecutó.
 
 ## 6. Conclusiones
 
 1. **La mejor configuración depende del nivel.** En nivel 2, TF-IDF + LinearSVC (0,406) y el fine-tuning de MiniLM (0,391) no se distinguen; por validation la mejor es la ruta C, aunque su cifra es optimista. En nivel 1, el fine-tuning gana con claridad (0,666 frente a 0,633, significativo tras Holm).
 2. **Adaptar el encoder aporta más que cambiar el clasificador.** El mismo MiniLM mejora 0,07–0,10 al pasar de congelado a ajustado en nivel 2, y 0,08 en nivel 1. Sin ajuste, los embeddings contextuales no alcanzan a TF-IDF.
-3. **Las MLP sobre vectores congelados no mejoran a un clasificador lineal**, salvo ligeramente con Word2Vec (+0,028). Tienen más accuracy pero menos macro-F1 porque dejan de predecir clases, y la ponderación de clases no lo corrigió.
+3. **Las MLP sobre vectores congelados solo mejoran al clasificador lineal con Word2Vec** (+0,028 de macro-F1, significativo); con MiniLM no (−0,026, no significativo tras Holm). En accuracy ganan en los dos casos, pero dejan de predecir clases enteras, y la ponderación de clases no lo corrigió.
 4. **TF-IDF + LinearSVC es muy competitivo para el nivel 2**: se entrena en minutos en CPU y es interpretable, mientras que el fine-tuning necesitó GPU y 25 runs de búsqueda. Para el nivel 1, el fine-tuning compensa.
 5. **Gran parte del error restante es ambigüedad de la etiqueta.** Casi la mitad de los fallos de los mejores modelos son otra categoría válida del proyecto, y el clustering sin etiquetas mezcla las mismas clases. Un planteamiento multietiqueta sería más fiel al problema.
+6. **La elección del encoder congelado también importa.** MiniLM supera a BERT-Tiny en 0,087 de macro-F1 en nivel 2, una mejora del mismo orden que la de ajustarlo (+0,070 frente al mismo clasificador lineal). Aun así, sin ajustar queda lejos de TF-IDF.
 
 ## 7. Limitaciones
 
 - La mayoría de los modelos usa una sola semilla y las búsquedas de hiperparámetros son desiguales: la ruta C eligió el máximo de 25 runs y pasa de 0,424 en validation a 0,391 en test.
 - El bootstrap mide la incertidumbre del test, no la del entrenamiento.
-- El batch de la ruta B se eligió por la loss y no por macro-F1, y es la causa más probable de que quede por debajo de LinearSVC con MiniLM.
+- El batch de la ruta B se fijó antes de comparar tamaños, y es la causa más probable de que quede por debajo de LinearSVC con MiniLM (§3.2).
+- Algunos hiperparámetros elegidos están en el extremo de su rejilla: C = 0,1 en las representaciones densas, y lr y batch en la ruta C.
 - El modelo de nivel 1 de la ruta C reutiliza los hiperparámetros de nivel 2, sin búsqueda propia.
 - La regla de la primera categoría elige una entre varias correctas en dos de cada tres proyectos, y hay clases con 1–9 ejemplos en test.
 - Los códigos EuroSciVoc se asignan en parte de forma automática a partir del texto, lo que puede favorecer a representaciones léxicas como TF-IDF; no lo hemos podido cuantificar.
 - Las curvas de nivel 2 de las rutas A y B proceden de un reentrenamiento con la misma configuración y semilla.
-- El cuaderno de preparación de datos usa una ruta fija de Google Drive que hay que ajustar, y el código de representaciones importa un paquete con un nombre que no existe tal cual (se ejecuta con un enlace simbólico).
+- De la ruta C de nivel 2 se incluyen las predicciones, los logits y los historiales, pero no los pesos del modelo final. De la ruta A no se conservan los resultados de la muestra inicial de 20 configuraciones, solo los de las tres finalistas.
 
 ## 8. Reproducción
 
-```bash
-pip install -r requirements.txt
+### 8.1 Estructura del repositorio
+
+```text
+Trabajo-Final-Tratamiento-de-Datos/
+├── 01_datos_y_eda/
+│   ├── codigo_parte1.ipynb          etiquetas, partición, EDA y baseline
+│   ├── figuras/
+│   ├── H2020/                       projects.xlsx y SciVocCodes.xlsx (locales, no se suben)
+│   └── resultados_parte1/           ← release resultados_parte1
+├── 02_representaciones_y_clasificacion/
+│   ├── ejecutar_experimentos.py     punto de entrada
+│   ├── preprocesamiento.py          tokenización, stopwords y stemming
+│   ├── representaciones_texto.py    TF-IDF, Word2Vec y encoders congelados
+│   ├── clasificacion_texto.py       búsqueda de C y evaluación de LinearSVC
+│   ├── analisis_encoders_clustering.py
+│   ├── figuras/
+│   └── resultados/                  ← release resultados_parte2
+├── 03_redes_neuronales/
+│   ├── parte3/                      datos, modelos, pérdidas, entrenamiento y evaluación
+│   ├── ruta_a/  ruta_b/  ruta_c/    búsqueda, entrenamiento e inferencia de cada ruta
+│   ├── tests/
+│   └── resultados/                  checkpoints, configuraciones e historiales
+├── 04_evaluacion_comparativa/
+│   ├── parte4_evaluacion.ipynb
+│   ├── ext5_discrepancias.ipynb
+│   └── resultados/                  predicciones, tablas y figuras
+├── README.md
+├── requirements.txt
+└── .gitignore
 ```
 
-Los datos originales (`projects.xlsx` y `SciVocCodes.xlsx`) no se incluyen y deben descargarse desde el enlace del enunciado. El orden de ejecución sigue las partes: preparación de datos y partición, representaciones y LinearSVC (MiniLM tarda unas 4 horas en CPU), redes neuronales (la ruta C necesita GPU) y, por último, los cuadernos de evaluación y de la extensión, que funcionan con los resultados ya guardados en menos de un minuto y no necesitan los resúmenes.
+### 8.2 Releases
+
+| Release | Contenido | Se descomprime en |
+|---|---|---|
+| [`resultados_parte1`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte1) (`resultados_parte1.zip`, 26 MB) | Proyectos etiquetados (`prepared_projects.csv`), partición común (`splits.csv`), baseline y tablas del análisis exploratorio | `01_datos_y_eda/` |
+| [`resultados_parte2`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte2) (`resultados.zip`, 146 MB) | Orden de clases e índices comunes; matrices TF-IDF, Word2Vec, MiniLM y BERT-Tiny; vectorizador, modelo Word2Vec y clasificadores; búsquedas, métricas, predicciones y grupos del clustering | `02_representaciones_y_clasificacion/` |
+
+```bash
+git clone https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos.git
+cd Trabajo-Final-Tratamiento-de-Datos
+pip install -r requirements.txt
+
+BASE=https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/download
+curl -L -O $BASE/resultados_parte1/resultados_parte1.zip
+curl -L -O $BASE/resultados_parte2/resultados.zip
+unzip resultados_parte1.zip -d 01_datos_y_eda
+unzip resultados.zip -d 02_representaciones_y_clasificacion
+```
+
+Con las dos releases descomprimidas, las partes 2, 3 y 4 se pueden ejecutar por separado, sin repetir las anteriores.
+
+### 8.3 Ejecución
+
+Todos los comandos se lanzan desde la raíz del repositorio.
+
+**Parte 1.** Necesita `projects.xlsx` y `SciVocCodes.xlsx`, los ficheros del enunciado (construidos a partir de [CORDIS H2020](https://data.europa.eu/data/datasets/cordish2020projects)). Se leen de `01_datos_y_eda/H2020/` o de la carpeta que indique la variable de entorno `H2020_DATOS`.
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace 01_datos_y_eda/codigo_parte1.ipynb
+```
+
+**Parte 2.** TF-IDF y Word2Vec tardan unos minutos en CPU; MiniLM, unas 4 horas.
+
+```bash
+python 02_representaciones_y_clasificacion/ejecutar_experimentos.py --representacion todas --clustering
+python 02_representaciones_y_clasificacion/ejecutar_experimentos.py --representacion contextual \
+    --encoder google/bert_uncased_L-2_H-128_A-2 --nombre bert --clustering
+```
+
+**Parte 3.** Salvo la búsqueda de la ruta B, los scripts de entrenamiento exigen TensorBoard abierto en el puerto 6006. Entrenar la ruta C necesita GPU. La búsqueda de la ruta A repite las cinco semillas de §3.1; para la 42, la del modelo final, hay que añadirla a `SEEDS`. Las métricas pueden variar unas milésimas según el hardware: las cifras de este informe salen de los checkpoints guardados.
+
+```bash
+python -m tensorboard.main --logdir 03_redes_neuronales/resultados_temporales/tensorboard --port 6006
+
+# En otra terminal: búsquedas con varias semillas (A y B) y modelo final de la ruta C
+python 03_redes_neuronales/ruta_a/buscar_hiperparametros_ruta_a.py
+python 03_redes_neuronales/ruta_b/buscar_hiperparametros_ruta_b.py
+python 03_redes_neuronales/ruta_c/entrenar_ruta_c.py
+
+# Inferencia desde un checkpoint guardado, sin entrenar (aquí, ruta A de nivel 2)
+python 03_redes_neuronales/ruta_a/inferir_ruta_a.py --split test --device cpu \
+    --checkpoint 03_redes_neuronales/resultados/ruta_a/finalistas_grid_v1/cfg-7d439288b9539b7e-s42-best-e27/best_model.pt
+
+# Pruebas unitarias
+python -m pytest 03_redes_neuronales/tests
+```
+
+**Parte 4.** Usa las predicciones guardadas y la release `resultados_parte2`. Los dos cuadernos tardan menos de un minuto en CPU y regeneran sus tablas y figuras en `04_evaluacion_comparativa/resultados/`.
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace 04_evaluacion_comparativa/parte4_evaluacion.ipynb
+jupyter nbconvert --to notebook --execute --inplace 04_evaluacion_comparativa/ext5_discrepancias.ipynb
+```
 
 ## 9. Autoría y créditos
 
 | Integrante | Contribución |
 |---|---|
-| Andrea Medrano Romera | Carga y control de calidad de los datos, jerarquía y etiquetado, partición, análisis exploratorio, baseline y extensiones sobre metadatos, publicaciones y clasificación jerárquica |
-| Daniel Fernández Alonso | Preprocesado del texto, representaciones TF-IDF, Word2Vec y embeddings contextuales, clasificación con LinearSVC, comparación con BERT-Tiny y clustering de los embeddings contextuales para la extensión |
+| Andrea Medrano Romera | Carga y control de calidad de los datos, jerarquía y etiquetado, partición, análisis exploratorio y baseline |
+| Daniel Fernández Alonso | Preprocesado del texto, representaciones TF-IDF, Word2Vec y embeddings contextuales, clasificación con LinearSVC, comparación de encoders (extensión 8) y clustering de los embeddings contextuales (extensión 6) |
 | Jesús Lapastora Núñez | Redes neuronales en PyTorch (rutas A y B), fine-tuning de MiniLM (ruta C), búsquedas de hiperparámetros multisemilla y Taguchi, modelos de nivel 1 e inferencia |
-| Alejandro Tolosa Cabrero | Evaluación conjunta de todos los modelos, nivel 1 de los modelos lineales, bootstrap pareado con corrección de Holm, análisis de errores sobre la taxonomía, análisis de discrepancias de la extensión e integración del informe |
+| Alejandro Tolosa Cabrero | Evaluación conjunta de todos los modelos, nivel 1 de los modelos lineales, bootstrap pareado con corrección de Holm, análisis de errores sobre la taxonomía, análisis de discrepancias entre clustering y taxonomía (extensión 6) e integración del informe |
 
 **Material externo.** Datos de CORDIS H2020 y taxonomía EuroSciVoc proporcionados en el enunciado; modelos preentrenados [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) y [`google/bert_uncased_L-2_H-128_A-2`](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2); librerías pandas, NumPy, SciPy, scikit-learn, NLTK, gensim, PyTorch, Hugging Face Transformers, matplotlib y wordcloud.
 
-**Herramientas de IA.** En la parte de representaciones se usó ChatGPT (OpenAI) como apoyo para generar y revisar partes del código, aclarar errores y documentar. En la de redes neuronales se usó el agente de código Codex (OpenAI), y en la de evaluación, Claude (Anthropic), como apoyo para escribir código y redactar. Las cifras proceden de la ejecución del código, y las decisiones metodológicas son del equipo.
+**Herramientas de IA.** En la parte de representaciones se usó ChatGPT (OpenAI) como apoyo para generar y revisar partes del código, aclarar errores y documentar. En la de redes neuronales se usó el agente de código Codex (OpenAI), y en la de evaluación, Claude (Anthropic), como apoyo para escribir código y redactar. Claude se usó también para revisar y ordenar el repositorio y este README. Las cifras proceden de la ejecución del código, y las decisiones metodológicas son del equipo.
