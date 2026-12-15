@@ -6,10 +6,10 @@ Proyecto final de Procesamiento de Datos (Máster en Ingeniería de Telecomunica
 
 | Carpeta | Contenido | Responsable |
 |---|---|---|
-| [`01_datos_y_eda`](01_datos_y_eda) | Carga de datos, etiquetas, partición, análisis exploratorio y baseline | Andrea |
-| [`02_representaciones_y_clasificacion`](02_representaciones_y_clasificacion) | TF-IDF, Word2Vec, embeddings contextuales, LinearSVC, comparación de encoders y clustering | Dani |
-| [`03_redes_neuronales`](03_redes_neuronales) | MLP en PyTorch (rutas A y B) y fine-tuning del Transformer (ruta C) | Jesús |
-| [`04_evaluacion_comparativa`](04_evaluacion_comparativa) | Comparación de modelos, incertidumbre, errores y análisis del clustering | Alejandro |
+| [`1_datos_y_eda`](1_datos_y_eda) | Carga de datos, etiquetas, partición, análisis exploratorio y baseline | Andrea |
+| [`2_representaciones_y_clasificacion`](2_representaciones_y_clasificacion) | TF-IDF, Word2Vec, embeddings contextuales, LinearSVC, comparación de encoders y clustering | Dani |
+| [`3_redes_neuronales`](3_redes_neuronales) | MLP en PyTorch (rutas A y B) y fine-tuning del Transformer (ruta C) | Jesús |
+| [`4_evaluacion_comparativa`](4_evaluacion_comparativa) | Comparación de modelos, incertidumbre, errores y análisis del clustering | Alejandro |
 
 Los datos preparados, las matrices de las representaciones y los modelos lineales pesan demasiado para el repositorio y están en las [releases](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases): [`resultados_parte1`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte1) y [`resultados_parte2`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte2). En [§8](#8-reproducción) se explica qué contiene cada una y dónde se descomprime.
 
@@ -79,11 +79,11 @@ Los resúmenes tienen 265 palabras de media y una mediana de 276 (rango 1–587)
 
 | | |
 |---|---|
-| ![Clases de nivel 2](01_datos_y_eda/figuras/clases_nivel2.png) | ![Clases de nivel 1](01_datos_y_eda/figuras/clases_nivel1.png) |
-| ![Longitud de los resúmenes](01_datos_y_eda/figuras/longitud_resumenes.png) | ![Proyectos por año](01_datos_y_eda/figuras/proyectos_por_anio.png) |
-| ![Países coordinadores](01_datos_y_eda/figuras/paises.png) | ![Términos frecuentes](01_datos_y_eda/figuras/terminos_frecuentes.png) |
+| ![Clases de nivel 2](1_datos_y_eda/figuras/clases_nivel2.png) | ![Clases de nivel 1](1_datos_y_eda/figuras/clases_nivel1.png) |
+| ![Longitud de los resúmenes](1_datos_y_eda/figuras/longitud_resumenes.png) | ![Proyectos por año](1_datos_y_eda/figuras/proyectos_por_anio.png) |
+| ![Países coordinadores](1_datos_y_eda/figuras/paises.png) | ![Términos frecuentes](1_datos_y_eda/figuras/terminos_frecuentes.png) |
 
-![Nube de palabras](01_datos_y_eda/figuras/nube_palabras.png)
+![Nube de palabras](1_datos_y_eda/figuras/nube_palabras.png)
 
 Los términos más frecuentes (*project*, *new*, *research*, *based*, *data*) son vocabulario común de las propuestas y apenas distinguen disciplinas. Para ver qué contiene cada clase se eligió en train el proyecto más parecido a la media TF-IDF de su clase. Algunos ejemplos (la lista de las 39 clases está en `ejemplos_por_clase.csv`, en la release `resultados_parte1`):
 
@@ -137,9 +137,9 @@ Con el C elegido:
 
 | | |
 |---|---|
-| ![Macro-F1 por representación](02_representaciones_y_clasificacion/figuras/comparacion_representaciones.png) | ![Accuracy por representación](02_representaciones_y_clasificacion/figuras/comparacion_accuracy.png) |
+| ![Macro-F1 por representación](2_representaciones_y_clasificacion/figuras/comparacion_representaciones.png) | ![Accuracy por representación](2_representaciones_y_clasificacion/figuras/comparacion_accuracy.png) |
 
-<img src="02_representaciones_y_clasificacion/figuras/curvas_validacion_svm.png" alt="Curvas de validación de C" width="640">
+<img src="2_representaciones_y_clasificacion/figuras/curvas_validacion_svm.png" alt="Curvas de validación de C" width="640">
 
 TF-IDF gana con claridad, y validation y test casi coinciden. En resúmenes técnicos, los términos de dominio muy específicos discriminan mucho y un modelo lineal los aprovecha bien. Word2Vec pierde el orden al promediar y se entrenó con un corpus pequeño; MiniLM aporta contexto, pero sus pesos no están adaptados a la tarea. MiniLM admite 512 posiciones, aunque su configuración habitual en SentenceTransformers limita a 256; aquí se usaron 512. En CPU, extraer TF-IDF tardó 105 s y extraer MiniLM, 14 695 s.
 
@@ -193,7 +193,7 @@ El batch de 512 se fijó en las exploraciones previas, pero con la semilla 42 un
 
 Con batch 512, la mejor época es la 29 o la 30 en las cinco semillas: la red parece no haber terminado de converger. Con 128, la MLP casi habría alcanzado a LinearSVC con MiniLM (0,325). No se cambió después de ver test y se recoge como limitación.
 
-![Búsquedas de la ruta C y efecto del batch en la ruta B](04_evaluacion_comparativa/resultados/figuras/curvas_busquedas_c_y_batch_b.png)
+![Búsquedas de la ruta C y efecto del batch en la ruta B](4_evaluacion_comparativa/resultados/figuras/curvas_busquedas_c_y_batch_b.png)
 
 ### 3.3 Ruta C · fine-tuning de MiniLM
 
@@ -226,7 +226,7 @@ En la mejor época de nivel 2, el macro-F1 de train es 0,784 frente a 0,424 en v
 
 ### 3.4 Curvas de aprendizaje
 
-![Curvas de aprendizaje](04_evaluacion_comparativa/resultados/figuras/curvas_aprendizaje_finales.png)
+![Curvas de aprendizaje](4_evaluacion_comparativa/resultados/figuras/curvas_aprendizaje_finales.png)
 
 En las rutas A y B, train y validation avanzan juntas y el macro-F1 de validation sigue subiendo despacio al final: no hay sobreajuste, y el límite lo pone la representación (y, en B, el batch). En la ruta C de nivel 2, la loss de validation toca su mínimo en la época 4 y después sube, mientras su macro-F1 sigue mejorando hasta la 8: el modelo se vuelve más confiado, y más equivocado cuando falla, pero ordena mejor las clases. Como la métrica del proyecto es macro-F1, se selecciona por ella y no por la loss. En nivel 1 ocurre antes: la loss es mínima en la época 2 y el macro-F1, máximo en la 3.
 
@@ -265,9 +265,9 @@ Combinaciones evaluadas (macro-F1 de test en nivel 2 y, entre paréntesis, en ni
 | MiniLM ajustado | — | — | 0,391 (0,666) |
 | BERT-Tiny congelado (extensión) | 0,235 (0,552) | — | — |
 
-![Macro-F1 por nivel](04_evaluacion_comparativa/resultados/figuras/macro_f1_niveles.png)
+![Macro-F1 por nivel](4_evaluacion_comparativa/resultados/figuras/macro_f1_niveles.png)
 
-![Intervalos bootstrap](04_evaluacion_comparativa/resultados/figuras/bootstrap_ic_macro_f1.png)
+![Intervalos bootstrap](4_evaluacion_comparativa/resultados/figuras/bootstrap_ic_macro_f1.png)
 
 ### 4.3 Mejor configuración y diferencias reales
 
@@ -310,7 +310,7 @@ Comparando la ruta C con TF-IDF según el número de proyectos de cada clase en 
 
 La ruta C empata o gana en las clases grandes y pierde sobre todo en las medianas. Las seis clases pequeñas tienen entre 1 y 9 ejemplos en test, así que su F1 individual es casi ruido, aunque cada una pesa 1/39 en el macro-F1.
 
-![F1 por clase](04_evaluacion_comparativa/resultados/figuras/f1_por_clase_nivel2.png)
+![F1 por clase](4_evaluacion_comparativa/resultados/figuras/f1_por_clase_nivel2.png)
 
 <details>
 <summary><b>Precisión, recall y F1 de las 39 clases en test (TF-IDF y ruta C)</b></summary>
@@ -357,7 +357,7 @@ La ruta C empata o gana en las clases grandes y pierde sobre todo en las mediana
 | veterinary sciences | 3 | 1,00 | 0,33 | 0,50 | 0,33 | 0,33 | 0,33 |
 | other medical sciences | 1 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 | 0,00 |
 
-El resto de modelos está en [`comparacion_por_clase.csv`](04_evaluacion_comparativa/resultados/comparacion_por_clase.csv).
+El resto de modelos está en [`comparacion_por_clase.csv`](4_evaluacion_comparativa/resultados/comparacion_por_clase.csv).
 
 </details>
 
@@ -417,7 +417,7 @@ Entrenar un modelo propio de nivel 1 importa. Si se lleva la predicción de nive
 
 El ranking cambia en la cabeza. En nivel 2, TF-IDF y la ruta C no se distinguen; en nivel 1, la ruta C es la mejor, con ventaja significativa y en las seis clases. Lo que no cambia es que ambas quedan por encima de todas las configuraciones densas congeladas, que en nivel 1 se igualan: la ventaja de MiniLM sobre Word2Vec con LinearSVC pasa de +0,044 a +0,002 (IC [−0,010; 0,014]). Una explicación plausible, no verificada, es el tamaño de las clases: con 6 clases y cientos de ejemplos por clase desaparecen las clases medianas y pequeñas en las que la ruta C perdía en nivel 2 (§4.4).
 
-![Matrices de confusión de nivel 1](04_evaluacion_comparativa/resultados/figuras/cm_nivel1_mejores.png)
+![Matrices de confusión de nivel 1](4_evaluacion_comparativa/resultados/figuras/cm_nivel1_mejores.png)
 
 ### 4.6 Matrices de confusión
 
@@ -425,11 +425,11 @@ Se muestran para el mejor modelo de cada familia según validation. Las filas es
 
 Mejor configuración (ruta C, fine-tuning de MiniLM):
 
-![Matriz de confusión de la ruta C](04_evaluacion_comparativa/resultados/figuras/cm_n2_Fine-tuning_MiniLM_ajustado.png)
+![Matriz de confusión de la ruta C](4_evaluacion_comparativa/resultados/figuras/cm_n2_Fine-tuning_MiniLM_ajustado.png)
 
 | LinearSVC · TF-IDF | MLP · Word2Vec |
 |---|---|
-| ![Matriz de confusión de TF-IDF](04_evaluacion_comparativa/resultados/figuras/cm_n2_LinearSVC_TF-IDF.png) | ![Matriz de confusión de MLP sobre Word2Vec](04_evaluacion_comparativa/resultados/figuras/cm_n2_MLP_Word2Vec.png) |
+| ![Matriz de confusión de TF-IDF](4_evaluacion_comparativa/resultados/figuras/cm_n2_LinearSVC_TF-IDF.png) | ![Matriz de confusión de MLP sobre Word2Vec](4_evaluacion_comparativa/resultados/figuras/cm_n2_MLP_Word2Vec.png) |
 
 Pares más confundidos por la ruta C («otra asignada»: parte de esos errores en que la clase predicha es otra categoría del proyecto):
 
@@ -458,7 +458,7 @@ Para cada modelo de nivel 2 en test: el porcentaje de errores entre clases herma
 
 Un tercio de los errores cae entre clases hermanas, frente a un 20 % esperable al azar. Los otros dos tercios cruzan de rama, sobre todo entre medicina y biología y entre informática, ingeniería eléctrica y física (§4.6): son fronteras interdisciplinares que la taxonomía separa en ramas distintas. Más revelador es que casi la mitad de los errores de los dos mejores modelos predicen una categoría que el proyecto sí tiene asignada, frente al 12 % del baseline. Buena parte del error no es del modelo, sino de la etiqueta única. La accuracy que acepta cualquier categoría es solo una cota superior, porque el protocolo exige la primera.
 
-![Errores y taxonomía](04_evaluacion_comparativa/resultados/figuras/errores_taxonomia.png)
+![Errores y taxonomía](4_evaluacion_comparativa/resultados/figuras/errores_taxonomia.png)
 
 ## 5. Extensiones
 
@@ -473,15 +473,17 @@ Los embeddings congelados de train se agruparon con MiniBatchKMeans (k = 39, sin
 | MiniLM | 0,093 | 0,301 | 0,037 | 0,187 | 0,323 | 0,281 |
 | BERT-Tiny | 0,095 | 0,283 | 0,041 | 0,185 | 0,306 | 0,263 |
 
-| | |
-|---|---|
-| ![ARI y NMI por encoder](02_representaciones_y_clasificacion/figuras/comparacion_clustering.png) | ![Grupos de MiniLM proyectados con PCA](02_representaciones_y_clasificacion/figuras/visualizacion_clustering_minilm.png) |
+<img src="2_representaciones_y_clasificacion/figuras/comparacion_clustering.png" alt="ARI y NMI por encoder" width="560">
 
-La proyección a dos dimensiones es solo orientativa, pero ya se ve que los grupos se solapan (la de BERT-Tiny está en [`visualizacion_clustering_bert.png`](02_representaciones_y_clasificacion/figuras/visualizacion_clustering_bert.png)).
+| MiniLM | BERT-Tiny |
+|---|---|
+| ![Grupos de MiniLM proyectados con PCA](2_representaciones_y_clasificacion/figuras/visualizacion_clustering_minilm.png) | ![Grupos de BERT-Tiny proyectados con PCA](2_representaciones_y_clasificacion/figuras/visualizacion_clustering_bert.png) |
+
+La proyección a dos dimensiones es solo orientativa, pero ya se ve que los grupos se solapan en los dos encoders.
 
 Todos los valores están muy por encima del azar (con los grupos permutados, el percentil 97,5 es ARI ≤ 0,001 y NMI ≤ 0,047), pero el acuerdo es bajo: los grupos reflejan cierta estructura temática, no la taxonomía. Frente al nivel 1, el ARI es menor, en parte porque comparar 39 grupos con 6 clases penaliza el índice.
 
-![Contingencia grupos × clases](04_evaluacion_comparativa/resultados/figuras/ext5_contingencia_grupos_clases.png)
+![Contingencia grupos × clases](4_evaluacion_comparativa/resultados/figuras/ext5_contingencia_grupos_clases.png)
 
 Las clases generalistas se reparten entre muchos grupos y las humanidades son las más compactas:
 
@@ -499,7 +501,7 @@ Las clases generalistas se reparten entre muchos grupos y las humanidades son la
 
 La pureza media de los grupos es 0,40 en nivel 2 y 0,61 en nivel 1. En 20 de los 39 grupos, las dos clases principales son hermanas. En 38 de 39, los proyectos minoritarios del grupo tienen la clase mayoritaria entre sus categorías con más frecuencia que en el conjunto de la partición; por ejemplo, el 45 % frente al 2 % en un grupo de historia y el 35 % frente al 3 % en uno de agricultura. Muchas «mezclas» son proyectos interdisciplinares que la regla de la primera categoría reparte entre clases distintas.
 
-![Pureza y multietiqueta](04_evaluacion_comparativa/resultados/figuras/ext5_pureza_y_multietiqueta.png)
+![Pureza y multietiqueta](4_evaluacion_comparativa/resultados/figuras/ext5_pureza_y_multietiqueta.png)
 
 Por último, para los 741 pares de clases se comparó la similitud de su reparto por grupos con su tasa de confusión en validation:
 
@@ -511,7 +513,7 @@ Por último, para los 741 pares de clases se comparó la similitud de su reparto
 
 En los tres casos p < 1e-50, y la similitud media de los pares hermanos es 0,39 frente a 0,16 de los no hermanos. Las clases que los modelos confunden son, en buena medida, las que ya están mezcladas sin usar etiquetas. Que la correlación siga siendo alta con TF-IDF y con la ruta C indica que la dificultad está en las propias clases y no solo en un modelo.
 
-![Clustering frente a confusión](04_evaluacion_comparativa/resultados/figuras/ext5_clustering_vs_confusion.png)
+![Clustering frente a confusión](4_evaluacion_comparativa/resultados/figuras/ext5_clustering_vs_confusion.png)
 
 Limitaciones: una sola ejecución de k-means (semilla 42), k fijado en 39, solo hay grupos de validation, se usan embeddings congelados y las correlaciones son descriptivas.
 
@@ -530,7 +532,7 @@ Limitaciones: una sola ejecución de k-means (semilla 42), k fijado en 39, solo 
 | Pureza media de los grupos, nivel 2 | 0,40 | 0,34 |
 | Extracción en CPU | 14 695 s | 602 s |
 
-<img src="02_representaciones_y_clasificacion/figuras/comparacion_encoders.png" alt="Comparación de encoders congelados" width="560">
+<img src="2_representaciones_y_clasificacion/figuras/comparacion_encoders.png" alt="Comparación de encoders congelados" width="560">
 
 | Diferencia MiniLM − BERT-Tiny en test | Macro-F1 | IC 95 % | p (Holm) |
 |---|---:|---|---:|
@@ -570,12 +572,11 @@ Limitaciones: son solo dos encoders y difieren a la vez en tamaño, dimensiones 
 
 ```text
 Trabajo-Final-Tratamiento-de-Datos/
-├── 01_datos_y_eda/
+├── 1_datos_y_eda/
 │   ├── codigo_parte1.ipynb          etiquetas, partición, EDA y baseline
 │   ├── figuras/
-│   ├── H2020/                       projects.xlsx y SciVocCodes.xlsx (locales, no se suben)
 │   └── resultados_parte1/           ← release resultados_parte1
-├── 02_representaciones_y_clasificacion/
+├── 2_representaciones_y_clasificacion/
 │   ├── ejecutar_experimentos.py     punto de entrada
 │   ├── preprocesamiento.py          tokenización, stopwords y stemming
 │   ├── representaciones_texto.py    TF-IDF, Word2Vec y encoders congelados
@@ -583,82 +584,97 @@ Trabajo-Final-Tratamiento-de-Datos/
 │   ├── analisis_encoders_clustering.py
 │   ├── figuras/
 │   └── resultados/                  ← release resultados_parte2
-├── 03_redes_neuronales/
+├── 3_redes_neuronales/
 │   ├── parte3/                      datos, modelos, pérdidas, entrenamiento y evaluación
 │   ├── ruta_a/  ruta_b/  ruta_c/    búsqueda, entrenamiento e inferencia de cada ruta
 │   ├── tests/
 │   └── resultados/                  checkpoints, configuraciones e historiales
-├── 04_evaluacion_comparativa/
+├── 4_evaluacion_comparativa/
 │   ├── parte4_evaluacion.ipynb
 │   ├── ext5_discrepancias.ipynb
 │   └── resultados/                  predicciones, tablas y figuras
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
 
 ### 8.2 Releases
 
 | Release | Contenido | Se descomprime en |
 |---|---|---|
-| [`resultados_parte1`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte1) (`resultados_parte1.zip`, 26 MB) | Proyectos etiquetados (`prepared_projects.csv`), partición común (`splits.csv`), baseline y tablas del análisis exploratorio | `01_datos_y_eda/` |
-| [`resultados_parte2`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte2) (`resultados.zip`, 146 MB) | Orden de clases e índices comunes; matrices TF-IDF, Word2Vec, MiniLM y BERT-Tiny; vectorizador, modelo Word2Vec y clasificadores; búsquedas, métricas, predicciones y grupos del clustering | `02_representaciones_y_clasificacion/` |
+| [`resultados_parte1`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte1) (`resultados_parte1.zip`, 26 MB) | Proyectos etiquetados (`prepared_projects.csv`), partición común (`splits.csv`), baseline y tablas del análisis exploratorio | `1_datos_y_eda/` |
+| [`resultados_parte2`](https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/tag/resultados_parte2) (`resultados.zip`, 146 MB) | Orden de clases e índices comunes; matrices TF-IDF, Word2Vec, MiniLM y BERT-Tiny; vectorizador, modelo Word2Vec y clasificadores; búsquedas, métricas, predicciones y grupos del clustering | `2_representaciones_y_clasificacion/` |
+
+### 8.3 Preparación
 
 ```bash
 git clone https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos.git
 cd Trabajo-Final-Tratamiento-de-Datos
-pip install -r requirements.txt
+pip install -r requirements.txt openpyxl pytest
 
+# Releases
 BASE=https://github.com/alejandro-exe/Trabajo-Final-Tratamiento-de-Datos/releases/download
 curl -L -O $BASE/resultados_parte1/resultados_parte1.zip
 curl -L -O $BASE/resultados_parte2/resultados.zip
-unzip resultados_parte1.zip -d 01_datos_y_eda
-unzip resultados.zip -d 02_representaciones_y_clasificacion
+unzip resultados_parte1.zip -d 1_datos_y_eda
+unzip resultados.zip -d 2_representaciones_y_clasificacion
 ```
 
-Con las dos releases descomprimidas, las partes 2, 3 y 4 se pueden ejecutar por separado, sin repetir las anteriores.
+Las partes 3 y 4 buscan los ficheros con los nombres de carpeta que se usaron durante el desarrollo. Para ejecutarlas hay que crear una vez estos enlaces simbólicos en la copia local (Linux, macOS o Colab; en Windows, desde WSL):
 
-### 8.3 Ejecución
+```bash
+ln -s 1_datos_y_eda "andrea (PARTE 1)"
+ln -s 2_representaciones_y_clasificacion "dani (PARTE 2)"
+ln -s 3_redes_neuronales "jesus (PARTE 3)"
+ln -s 4_evaluacion_comparativa "alex (PARTE 4)"
+ln -s resultados_parte1 1_datos_y_eda/resultados_persona1
+```
+
+Con esto, las partes 2, 3 y 4 se pueden ejecutar por separado, sin repetir las anteriores.
+
+### 8.4 Ejecución
 
 Todos los comandos se lanzan desde la raíz del repositorio.
 
-**Parte 1.** Necesita `projects.xlsx` y `SciVocCodes.xlsx`, los ficheros del enunciado (construidos a partir de [CORDIS H2020](https://data.europa.eu/data/datasets/cordish2020projects)). Se leen de `01_datos_y_eda/H2020/` o de la carpeta que indique la variable de entorno `H2020_DATOS`.
-
-```bash
-jupyter nbconvert --to notebook --execute --inplace 01_datos_y_eda/codigo_parte1.ipynb
-```
+**Parte 1.** `codigo_parte1.ipynb` está preparado para Google Colab. Necesita `projects.xlsx` y `SciVocCodes.xlsx`, los ficheros del enunciado (construidos a partir de [CORDIS H2020](https://data.europa.eu/data/datasets/cordish2020projects)), dentro de una subcarpeta `H2020/`. Hay que cambiar la variable `carpeta`, al principio del cuaderno, por la ruta que la contiene; los resultados se guardan en `resultados/`, dentro de esa misma ruta. Para ejecutarlo en local basta con omitir además la primera celda, que monta Google Drive.
 
 **Parte 2.** TF-IDF y Word2Vec tardan unos minutos en CPU; MiniLM, unas 4 horas.
 
 ```bash
-python 02_representaciones_y_clasificacion/ejecutar_experimentos.py --representacion todas --clustering
-python 02_representaciones_y_clasificacion/ejecutar_experimentos.py --representacion contextual \
-    --encoder google/bert_uncased_L-2_H-128_A-2 --nombre bert --clustering
+python 2_representaciones_y_clasificacion/ejecutar_experimentos.py --representacion todas --clustering \
+    --datos 1_datos_y_eda/resultados_parte1
+python 2_representaciones_y_clasificacion/ejecutar_experimentos.py --representacion contextual \
+    --encoder google/bert_uncased_L-2_H-128_A-2 --nombre bert --clustering \
+    --datos 1_datos_y_eda/resultados_parte1
 ```
 
-**Parte 3.** Salvo la búsqueda de la ruta B, los scripts de entrenamiento exigen TensorBoard abierto en el puerto 6006. Entrenar la ruta C necesita GPU. La búsqueda de la ruta A repite las cinco semillas de §3.1; para la 42, la del modelo final, hay que añadirla a `SEEDS`. Las métricas pueden variar unas milésimas según el hardware: las cifras de este informe salen de los checkpoints guardados.
+**Parte 3.** Salvo la búsqueda de la ruta B, los scripts de entrenamiento exigen TensorBoard abierto en el puerto 6006. Entrenar la ruta C necesita GPU. Para repetir los modelos finales hay que ajustar dos valores en la cabecera de los scripts:
+
+- **Ruta A:** añadir la semilla 42, la del modelo final, a `SEEDS` en `buscar_hiperparametros_ruta_a.py`.
+- **Ruta C:** poner `BATCH_SIZE = 8`, el de la configuración elegida, en `entrenar_ruta_c.py`; el fichero conserva el valor 32 de otra prueba.
+
+Las métricas pueden variar unas milésimas según el hardware: las cifras de este informe salen de los checkpoints guardados.
 
 ```bash
-python -m tensorboard.main --logdir 03_redes_neuronales/resultados_temporales/tensorboard --port 6006
+python -m tensorboard.main --logdir 3_redes_neuronales/resultados_temporales/tensorboard --port 6006
 
 # En otra terminal: búsquedas con varias semillas (A y B) y modelo final de la ruta C
-python 03_redes_neuronales/ruta_a/buscar_hiperparametros_ruta_a.py
-python 03_redes_neuronales/ruta_b/buscar_hiperparametros_ruta_b.py
-python 03_redes_neuronales/ruta_c/entrenar_ruta_c.py
+python 3_redes_neuronales/ruta_a/buscar_hiperparametros_ruta_a.py
+python 3_redes_neuronales/ruta_b/buscar_hiperparametros_ruta_b.py
+python 3_redes_neuronales/ruta_c/entrenar_ruta_c.py
 
 # Inferencia desde un checkpoint guardado, sin entrenar (aquí, ruta A de nivel 2)
-python 03_redes_neuronales/ruta_a/inferir_ruta_a.py --split test --device cpu \
-    --checkpoint 03_redes_neuronales/resultados/ruta_a/finalistas_grid_v1/cfg-7d439288b9539b7e-s42-best-e27/best_model.pt
+python 3_redes_neuronales/ruta_a/inferir_ruta_a.py --split test --device cpu --output-dir inferencia \
+    --checkpoint 3_redes_neuronales/resultados/ruta_a/finalistas_grid_v1/cfg-7d439288b9539b7e-s42-best-e27/best_model.pt
 
 # Pruebas unitarias
-python -m pytest 03_redes_neuronales/tests
+python -m pytest 3_redes_neuronales/tests
 ```
 
-**Parte 4.** Usa las predicciones guardadas y la release `resultados_parte2`. Los dos cuadernos tardan menos de un minuto en CPU y regeneran sus tablas y figuras en `04_evaluacion_comparativa/resultados/`.
+**Parte 4.** Usa las predicciones guardadas y la release `resultados_parte2`. Los dos cuadernos tardan en torno a un minuto en CPU y regeneran sus tablas y figuras en `4_evaluacion_comparativa/resultados/`.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace 04_evaluacion_comparativa/parte4_evaluacion.ipynb
-jupyter nbconvert --to notebook --execute --inplace 04_evaluacion_comparativa/ext5_discrepancias.ipynb
+jupyter nbconvert --to notebook --execute --inplace 4_evaluacion_comparativa/parte4_evaluacion.ipynb
+jupyter nbconvert --to notebook --execute --inplace 4_evaluacion_comparativa/ext5_discrepancias.ipynb
 ```
 
 ## 9. Autoría y créditos
@@ -672,4 +688,4 @@ jupyter nbconvert --to notebook --execute --inplace 04_evaluacion_comparativa/ex
 
 **Material externo.** Datos de CORDIS H2020 y taxonomía EuroSciVoc proporcionados en el enunciado; modelos preentrenados [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) y [`google/bert_uncased_L-2_H-128_A-2`](https://huggingface.co/google/bert_uncased_L-2_H-128_A-2); librerías pandas, NumPy, SciPy, scikit-learn, NLTK, gensim, PyTorch, Hugging Face Transformers, matplotlib y wordcloud.
 
-**Herramientas de IA.** En la parte de representaciones se usó ChatGPT (OpenAI) como apoyo para generar y revisar partes del código, aclarar errores y documentar. En la de redes neuronales se usó el agente de código Codex (OpenAI), y en la de evaluación, Claude (Anthropic), como apoyo para escribir código y redactar. Claude se usó también para revisar y ordenar el repositorio y este README. Las cifras proceden de la ejecución del código, y las decisiones metodológicas son del equipo.
+**Herramientas de IA.** En la parte de representaciones se usó ChatGPT (OpenAI) como apoyo para generar y revisar partes del código, aclarar errores y documentar. En la de redes neuronales se usó el agente de código Codex (OpenAI), y en la de evaluación, Claude (Anthropic), como apoyo para escribir código y redactar. Claude se usó también para revisar el repositorio y completar este README. Las cifras proceden de la ejecución del código, y las decisiones metodológicas son del equipo.
